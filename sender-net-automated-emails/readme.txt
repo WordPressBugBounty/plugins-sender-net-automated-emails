@@ -4,7 +4,7 @@ Tags: email marketing, signup forms, newsletter, email automation, popup
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 2.12.4
+Stable tag: 2.12.5
 License: GPLv3 or later License
 URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -116,11 +116,13 @@ It's a no-brainer for businesses to get started with Sender thanks to its FREE f
 Whatever industry or niche you are operating out of, regardless of the size of your business, sending automated emails is easy when you choose Sender.
 
 == Screenshots ==
-1. Create sophisticated workflows, sit back and watch
-2. Compose stunning emails in a heartbeat
-3. Grow your audience with newsletter signup forms & pop-ups
-4. Compose stunning emails in a heartbeat
-5. Recover your abandoned carts
+1. Drag-and-drop email builder
+2. Marketing automation
+3. Transactional emails
+4. Popups and signup forms
+5. Subscriber management
+6. Reports and analytics
+7. MCP integration
 
 == Frequently Asked Questions ==
 
@@ -498,3 +500,5 @@ purchased
 = 2.12.4 =
 * Fixed subscriber phone number capture before order submission in Classic and Blocks WooCommerce checkout.
 * Added instructions for embedding Sender forms in WordPress, with a Forms tab for WooCommerce sites.
+= 2.12.5 =
+* Require tracking to sync historical WooCommerce customers and orders with Sender.

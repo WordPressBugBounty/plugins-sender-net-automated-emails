@@ -52,7 +52,7 @@ class Sender_WooCommerce
             add_action('before_delete_post', [$this, 'senderRemoveSubscriber']);
         }
 
-        if ($update) {
+        if ($update && get_option('sender_allow_tracking')) {
             if (!get_option('sender_wocommerce_sync')) {
                 $storeActive = $this->sender->senderApi->senderGetStore();
                 if (!$storeActive && !isset($storeActive->xRate)) {
@@ -70,6 +70,9 @@ class Sender_WooCommerce
 
     public function scheduleSenderExportShopDataCronJob($delay = 5, $existingOnly = false)
     {
+        if (!$existingOnly && !get_option('sender_allow_tracking')) {
+            return false;
+        }
         $state = Sender_Helper::queueSyncJob($delay, $existingOnly);
         if (!$state) {
             return Sender_Helper::getSyncState()['status'] === 'running';
@@ -135,7 +138,12 @@ class Sender_WooCommerce
 
     public function senderExportShopDataCronJob()
     {
-        if (!get_option(Sender_Helper::SYNC_STATE_OPTION)) Sender_Helper::queueSyncJob(0);
+        if (!get_option(Sender_Helper::SYNC_STATE_OPTION)) {
+            if (!get_option('sender_allow_tracking')) {
+                return false;
+            }
+            Sender_Helper::queueSyncJob(0);
+        }
         return $this->shopExport->start();
     }
 

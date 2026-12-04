@@ -132,6 +132,10 @@ msgstr "Sincronizando los pedidos con Sender."
 msgid "Sync stopped before completion. Check the sync log and try again."
 msgstr "La sincronización se ha detenido antes de finalizar. Consulta el registro de sincronización e inténtalo de nuevo."
 
+#: templates/settings.php:26
+msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
+msgstr "El seguimiento está desactivado. Actívalo en Ajustes para sincronizar clientes y pedidos."
+
 #: templates/settings.php:30 templates/settings.php:42
 msgid "Sync completed successfully."
 msgstr "Sincronización completada correctamente."

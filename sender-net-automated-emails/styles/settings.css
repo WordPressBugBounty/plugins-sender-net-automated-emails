@@ -301,6 +301,12 @@
     background-color: #e67f00;
 }
 
+#sender-submit-sync:disabled {
+    background-color: #e5e5e5;
+    color: #50575e;
+    cursor: not-allowed;
+}
+
 .sender-form-label {
     margin-top:10px;
     margin-bottom: 10px;

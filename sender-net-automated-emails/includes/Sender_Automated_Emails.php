@@ -210,6 +210,9 @@ class Sender_Automated_Emails
                     continue;
                 }
 
+                if ($name === 'sender_wocommerce_sync' && !get_option('sender_allow_tracking')) {
+                    continue;
+                }
                 update_option($name, $updates[$name]);
                 if ($name === 'sender_account_disconnected' && !empty($updates[$name])) {
                     if (isset($_POST['delete-subscribers'])){

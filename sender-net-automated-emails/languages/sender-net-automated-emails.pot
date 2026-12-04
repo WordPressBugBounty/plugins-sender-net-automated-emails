@@ -131,6 +131,10 @@ msgstr ""
 msgid "Sync stopped before completion. Check the sync log and try again."
 msgstr ""
 
+#: templates/settings.php:26
+msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
+msgstr ""
+
 #: templates/settings.php:30 templates/settings.php:42
 msgid "Sync completed successfully."
 msgstr ""

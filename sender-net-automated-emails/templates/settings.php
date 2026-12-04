@@ -6,6 +6,7 @@
     $logDownloadUrl = wp_nonce_url(admin_url('admin-post.php?action=sender_sync_log'), 'sender_sync_log');
     $debugDownloadUrl = wp_nonce_url(admin_url('admin-post.php?action=sender_support_download'), 'sender_support_download');
     $syncState = Sender_Helper::getSyncState();
+    $trackingEnabled = (bool) get_option('sender_allow_tracking');
     $cartUpdate = class_exists('Sender_Cart_Recovery_Sync') ? Sender_Cart_Recovery_Sync::getStatus()
         : ['status' => 'paused', 'done' => false, 'can_resume' => false, 'sent' => 0];
     $cartUpdateMessages = [
@@ -22,6 +23,7 @@
         ? __('Cancelling sync. Waiting for the worker to stop before another sync can start.', 'sender-net-automated-emails')
         : ($syncState['status'] === 'cancelled' ? __('Sync cancelled. Data already sent to Sender has been kept.', 'sender-net-automated-emails') : '');
     $syncMessages = [
+        'tracking_disabled' => __('Tracking is off. Enable tracking in Settings to sync customers and orders.', 'sender-net-automated-emails'),
         'queued' => __('Sync is queued and waiting to start.', 'sender-net-automated-emails'),
         'starting' => __('Preparing your shop data for sync.', 'sender-net-automated-emails'),
         'customers' => __('Syncing customers with Sender.', 'sender-net-automated-emails'),
@@ -50,7 +52,7 @@
     echo 'sender-single-column sender-d-flex';
 } ?>">
     <div class="sender-flex-column">
-        <?php if ($wooEnabled && (Sender_Helper::isSyncRunning() || $syncFailed || $syncCancelMessage)) : ?>
+        <?php if ($wooEnabled && $trackingEnabled && (Sender_Helper::isSyncRunning() || $syncFailed || $syncCancelMessage)) : ?>
             <div id="sender-sync-notice" class="notice <?php echo $syncFailed ? 'notice-error' : ($syncState['status'] === 'cancelled' ? 'notice-warning' : 'notice-info'); ?> is-dismissible">
                 <p>
                     <strong class="sender-sync-notice-text"><?php echo esc_html($syncNoticeMessages[$syncState['status']] ?? $syncNoticeMessages['unknown']); ?></strong>
@@ -424,8 +426,8 @@
                         <div class="sender-mb-20">
                             <?php
                             $isSyncRunning = Sender_Helper::isSyncRunning();
-                            $disableSubmit = $isSyncRunning ? 'disabled' : '';
-                            $panelStatus = $syncState['status'];
+                            $disableSubmit = $isSyncRunning || !$trackingEnabled ? 'disabled' : '';
+                            $panelStatus = $trackingEnabled ? $syncState['status'] : 'tracking_disabled';
                             if ($panelStatus === 'unknown' && empty($syncState['job_id']) && !get_option('sender_synced_data_date')) {
                                 $panelStatus = 'idle';
                             }
@@ -891,10 +893,24 @@
         function renderSyncStatus(response) {
             if (stopped || !response || !response.success) return;
             if (response.success) {
-                updateSyncNotice(response.data.status);
                 currentJobId = response.data.job_id || '';
                 jQuery('#sender-cancel-sync').prop('disabled', response.data.status === 'cancelling');
                 jQuery('#sender-cancel-sync-help').toggle(response.data.is_running);
+                if (response.data.tracking_enabled === false) {
+                    jQuery('#sender-sync-status').attr('data-status', 'tracking_disabled');
+                    jQuery('#sender-import-status').text(syncMessages.tracking_disabled);
+                    jQuery('#sender-sync-notice').hide();
+                    jQuery('#sender-submit-sync').prop('disabled', true);
+                    if (!response.data.is_running) {
+                        jQuery('#sender-cancel-sync').hide();
+                        if (response.data.synced_at) jQuery('#sender-last-synced').text(response.data.synced_at);
+                        stopped = true;
+                        clearInterval(intervalId);
+                    }
+                    return;
+                }
+                updateSyncNotice(response.data.status);
+                jQuery('#sender-sync-notice').show();
                 if (response.data.is_running) {
                     const message = response.data.status === 'queued'
                         ? syncMessages.queued
@@ -907,7 +923,7 @@
                     const stoppedMessage = syncMessages[response.data.status];
                     jQuery('#sender-cancel-sync').hide();
                     jQuery('#sender-import-status').text(stoppedMessage);
-                    jQuery('#sender-submit-sync').prop('disabled', false);
+                    jQuery('#sender-submit-sync').prop('disabled', !response.data.tracking_enabled);
                     stopped = true;
                     clearInterval(intervalId);
                     return;
@@ -922,7 +938,7 @@
                     jQuery('#sender-cancel-sync').hide();
                     jQuery('#sender-import-status').text(syncMessages.completed);
                     jQuery('#sender-last-synced').text(response.data.synced_at || '');
-                    jQuery('#sender-submit-sync').prop('disabled', false);
+                    jQuery('#sender-submit-sync').prop('disabled', !response.data.tracking_enabled);
 
                     stopped = true;
                     clearInterval(intervalId);

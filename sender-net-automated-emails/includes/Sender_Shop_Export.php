@@ -274,6 +274,9 @@ class Sender_Shop_Export
                 $this->stop('connection_changed');
                 return;
             }
+            if (!get_option('sender_allow_tracking')) {
+                $this->stop('tracking_disabled');
+            }
             $phaseIndex = array_search($job['phase'] ?? null, self::PHASES, true);
             if ($phaseIndex === false) {
                 $this->stop('unknown_phase');

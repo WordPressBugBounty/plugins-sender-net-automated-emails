@@ -24,6 +24,7 @@ class Sender_Webhooks
     const TOPIC_PLUGIN_VERSION = 'get-plugin-version';
     const TOPIC_SHOP_SYNC_STATUS = 'get-shop-sync-status';
     const TOPIC_CANCEL_SHOP_SYNC = 'cancel-shop-sync';
+    const TOPIC_RESUME_CART_RECOVERY_UPDATE = 'resume-cart-recovery-update';
 
     public function __construct($sender)
     {
@@ -116,6 +117,9 @@ class Sender_Webhooks
                 case self::TOPIC_CANCEL_SHOP_SYNC:
                     require_once __DIR__ . '/Sender_Shop_Sync_Support.php';
                     return Sender_Shop_Sync_Support::cancel($data);
+                case self::TOPIC_RESUME_CART_RECOVERY_UPDATE:
+                    require_once __DIR__ . '/Sender_Shop_Sync_Support.php';
+                    return Sender_Shop_Sync_Support::resumeCartRecoveryUpdate($this->sender->senderApi);
                 default:
                     return new WP_REST_Response(['error' => 'Invalid webhook topic.'], 400);
             }
@@ -136,6 +140,11 @@ class Sender_Webhooks
 
     public function import_shop_data_callback()
     {
+        if (!get_option('sender_allow_tracking')) {
+            // A disabled sync is an expected outcome for Sender's queue consumer.
+            return new WP_REST_Response(['status' => 'skipped', 'code' => 'tracking_disabled',
+                'message' => 'Enable tracking in WordPress before syncing with Sender.'], 200);
+        }
         if (!has_action('sender_schedule_sync_cron_job')) {
             return new WP_REST_Response(['error' => 'Shop sync handler is unavailable.'], 503);
         }

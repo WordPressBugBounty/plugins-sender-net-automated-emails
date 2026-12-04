@@ -33,16 +33,22 @@ class Sender_Cart_Recovery_Sync
         $matchesStore = is_array($state) && ($state['store'] ?? '') === (string) get_option('sender_store_register');
         $done = $matchesStore && !empty($state['done']);
         $connected = get_option('sender_api_key') && get_option('sender_store_register')
-            && !get_option('sender_account_disconnected');
+            && !get_option('sender_account_disconnected') && function_exists('wc_get_cart_url');
         $next = wp_next_scheduled(self::ACTION);
         $running = $matchesStore && !empty($state['started_at']) && time() - $state['started_at'] < 120;
         $attention = !$done && !$running && (!$next || $next < time() - 300 || !empty($state['failed']));
+        $lastError = $matchesStore && is_array($state['last_error'] ?? null)
+            ? array_intersect_key($state['last_error'], ['step' => true, 'reason' => true, 'http_status' => true]) : null;
         return [
             'status' => $done ? 'completed' : (!$connected ? 'paused' : ($attention ? 'attention' : 'running')),
             'done' => $done,
             'can_resume' => !$done && $connected && $attention,
             'sent' => $matchesStore ? (int) ($state['sent'] ?? 0) : 0,
             'sent_known' => $matchesStore && array_key_exists('sent', $state),
+            'next_run_utc' => $next ? gmdate('Y-m-d H:i:s', $next) : null,
+            'last_attempt_at_utc' => $matchesStore && !empty($state['last_attempt_at'])
+                ? gmdate('Y-m-d H:i:s', $state['last_attempt_at']) : null,
+            'last_error' => $lastError,
         ];
     }
 

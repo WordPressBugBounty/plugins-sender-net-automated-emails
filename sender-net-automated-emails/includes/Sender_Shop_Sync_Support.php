@@ -51,6 +51,8 @@ class Sender_Shop_Sync_Support
         return new WP_REST_Response([
             'checked_at_utc' => gmdate('Y-m-d H:i:s'),
             'plugin_version' => defined('SENDER_PLUGIN_VERSION') ? SENDER_PLUGIN_VERSION : null,
+            'tracking_enabled' => (bool) get_option('sender_allow_tracking'),
+            'cart_recovery_update' => class_exists('Sender_Cart_Recovery_Sync') ? Sender_Cart_Recovery_Sync::getStatus() : null,
             'job' => [
                 'id' => self::identifier($state['job_id'] ?? null),
                 'status' => $status,
@@ -76,6 +78,31 @@ class Sender_Shop_Sync_Support
                 'last_schedule_error_code' => self::identifier($schedule['error_code'] ?? null),
             ],
         ], 200);
+    }
+
+    public static function resumeCartRecoveryUpdate($api)
+    {
+        if (!class_exists('Sender_Cart_Recovery_Sync')) {
+            return new WP_Error('cart_recovery_unavailable', 'Cart recovery updates are unavailable.', ['status' => 409]);
+        }
+
+        $update = Sender_Cart_Recovery_Sync::getStatus();
+        $queued = $update['can_resume'] && (new Sender_Cart_Recovery_Sync($api))->resume();
+        $response = self::status();
+        if (is_wp_error($response)) {
+            return $response;
+        }
+
+        $update = $response->get_data()['cart_recovery_update'];
+        if ($update['status'] === 'paused') {
+            return new WP_Error('cart_recovery_unavailable', 'Connect the WooCommerce store first.', ['status' => 409]);
+        }
+        if ($queued) {
+            $response->set_status(202);
+        } elseif ($update['can_resume']) {
+            return new WP_Error('cart_recovery_retry_failed', 'WordPress could not schedule the cart recovery update.', ['status' => 503]);
+        }
+        return $response;
     }
 
     private static function progress(array $state): array

@@ -135,6 +135,7 @@ class Sender_Templates_Loader
         }
         $state = Sender_Helper::getSyncState();
         $response = [
+            'tracking_enabled' => (bool) get_option('sender_allow_tracking'),
             'is_running' => in_array($state['status'], ['queued', 'running', 'cancelling'], true),
             'job_id' => $state['job_id'] ?? '',
             'is_finished' => $state['status'] === 'completed',
