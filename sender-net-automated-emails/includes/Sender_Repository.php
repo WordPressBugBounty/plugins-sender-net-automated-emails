@@ -36,7 +36,28 @@ class Sender_Repository
         return $saved !== false;
     }
 
+    // Original single-site installer, including cleanup of obsolete columns.
     public function senderCreateTables()
+    {
+        global $wpdb;
+        if (!$this->ensureSiteTables()) {
+            return false;
+        }
+
+        $carts = $wpdb->prefix . 'sender_automated_emails_carts';
+        foreach (['user_type', 'session'] as $column) {
+            if (Sender_Helper::columnExists($carts, $column)) {
+                $wpdb->query("ALTER TABLE $carts DROP COLUMN $column");
+            }
+        }
+        $users = $wpdb->prefix . 'sender_automated_emails_users';
+        if (Sender_Helper::columnExists($users, 'visitor_id')) {
+            $wpdb->query("ALTER TABLE $users DROP COLUMN visitor_id");
+        }
+        return true;
+    }
+
+    public function ensureSiteTables()
     {
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 
@@ -62,19 +83,16 @@ class Sender_Repository
                              PRIMARY KEY (`id`)
                              ) $wcap_collate AUTO_INCREMENT=$nextCartId";
 
-        $wpdb->query($cartsSql);
+        if ($wpdb->query($cartsSql) === false) {
+            return false;
+        }
 
-        //Removed column on version 2.7.5. After 2-3 releases this query can be removed.
-        $remove_columns = ['user_type', 'session'];
-        foreach ($remove_columns as $column) {
-            $columnExists = $wpdb->get_results("SHOW COLUMNS FROM $sender_carts LIKE '$column'");
-            if (!empty($columnExists)) {
-                $wpdb->query("ALTER TABLE $sender_carts DROP COLUMN $column");
-            }
+        // A new users table could reuse owner IDs still referenced by surviving carts.
+        if ($this->needsCartOwnerRestore() !== false) {
+            return false;
         }
 
         $sender_users = $wpdb->prefix . "sender_automated_emails_users";
-
         $usersSql = "CREATE TABLE IF NOT EXISTS $sender_users (
             `id` int(15) NOT NULL AUTO_INCREMENT,
             `first_name` text,
@@ -88,38 +106,72 @@ class Sender_Repository
             PRIMARY KEY (`id`)
             ) $wcap_collate";
 
-        $wpdb->query($usersSql);
+        if ($wpdb->query($usersSql) === false) {
+            return false;
+        }
 
-        $map = [
-            'wp_user_id' => 'int(11)',
-            'sender_newsletter' => 'TINYINT(1)'
-        ];
+        return $this->ensureUserColumns();
+    }
 
-        foreach ($map as $column => $type) {
-            $columnExists = $wpdb->get_results("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE table_name = '$sender_users' AND column_name = '$column'");
-            if (empty($columnExists)) {
-                $wpdb->query("ALTER TABLE $sender_users ADD $column $type");
+    /** Null means setup could not verify whether creating the users table is safe. */
+    public function needsCartOwnerRestore(): ?bool
+    {
+        global $wpdb;
+        $users = $wpdb->prefix . 'sender_automated_emails_users';
+        $carts = $wpdb->prefix . 'sender_automated_emails_carts';
+        $table = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $wpdb->esc_like($users)));
+        if ($wpdb->last_error !== '') {
+            return null;
+        }
+        if ($table !== null) {
+            return false;
+        }
+
+        // The settings warning can also be displayed when creation of the carts table failed.
+        $previous = $wpdb->suppress_errors();
+        try {
+            $hasOwners = $wpdb->get_var("SELECT EXISTS(SELECT 1 FROM `$carts` WHERE user_id > 0)");
+            if ($wpdb->last_error !== '' || $hasOwners === null) {
+                return null;
             }
+            return (bool) $hasOwners;
+        } finally {
+            $wpdb->suppress_errors($previous);
         }
+    }
 
-        //Removed column on version 2.7.5. After 2-3 releases this query can be removed.
-        $visitorColumn = $wpdb->get_results("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE table_name = '$sender_users' AND column_name = 'visitor_id'");
-        if (!empty($visitorColumn)) {
-            $wpdb->query("ALTER TABLE $sender_users DROP COLUMN visitor_id");
-        }
-
-        $this->addSenderSubscriberId();
+    public function upgradeSiteTables()
+    {
+        global $wpdb;
+        // Activation can be skipped. Only create tables if one is missing.
+        $count = $wpdb->get_var($wpdb->prepare(
+            'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN (%s, %s)',
+            $wpdb->prefix . 'sender_automated_emails_carts',
+            $wpdb->prefix . 'sender_automated_emails_users'
+        ));
+        return (int) $count === 2 ? $this->ensureUserColumns() : $this->ensureSiteTables();
     }
 
     public function addSenderSubscriberId()
     {
+        return $this->ensureUserColumn('sender_subscriber_id', 'VARCHAR(50)');
+    }
+
+    private function ensureUserColumns()
+    {
+        return $this->ensureUserColumn('wp_user_id', 'int(11)')
+            && $this->ensureUserColumn('sender_newsletter', 'TINYINT(1)')
+            && $this->addSenderSubscriberId();
+    }
+
+    private function ensureUserColumn($column, $type)
+    {
         global $wpdb;
 
         $table = $wpdb->prefix . "sender_automated_emails_users";
-        $column = 'sender_subscriber_id';
 
         if (!Sender_Helper::columnExists($table, $column)) {
-            $wpdb->query("ALTER TABLE $table ADD COLUMN $column VARCHAR(50)");
+            $wpdb->query("ALTER TABLE $table ADD COLUMN $column $type");
             return Sender_Helper::columnExists($table, $column);
         }
 

@@ -1,0 +1,551 @@
+# Copyright (C) 2026 Sender.net
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sender Net Automated Emails 2.12.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sender-net-automated-emails/\n"
+"POT-Creation-Date: 2026-12-04 16:13+0000\n"
+"PO-Revision-Date: 2026-12-04 22:50+0000\n"
+"Last-Translator: Sender\n"
+"Language-Team: Hungarian\n"
+"Language: hu_HU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sender-net-automated-emails\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. Plugin Name of the plugin
+#: sender.php:8
+msgid "Sender.net email marketing"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: sender.php:9
+#: sender.php:13
+msgid "https://sender.net"
+msgstr ""
+
+#. Description of the plugin
+#: sender.php:10
+msgid "If you're looking for a plugin that will turn your email & SMS marketing into a highly-profitable marketing channel — look no further, Sender's here to help. User-friendly and a super effective tool that will ease your marketing efforts instantly."
+msgstr ""
+
+#. Author of the plugin
+#: sender.php:12
+msgid "Sender"
+msgstr ""
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:14
+#: templates/forms-guide.php:50
+msgid "Sender.net Form"
+msgstr "Sender.net-űrlap"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:29
+msgid "Form"
+msgstr "Űrlap"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:33
+msgid "Select the embedded form to display in the page"
+msgstr "Válaszd ki az oldalon megjelenítendő beágyazott űrlapot."
+
+#: includes/Sender_API.php:113
+msgid "Could not connect to Sender. Please try again."
+msgstr "Nem sikerült kapcsolódni a Senderhez. Próbáld újra."
+
+#: includes/Sender_API.php:120
+msgid "Incorrect API key."
+msgstr "Hibás API-kulcs."
+
+#: includes/Sender_API.php:128
+#: includes/Sender_Automated_Emails.php:184
+msgid "Could not verify your Sender account. Please try again."
+msgstr "Nem sikerült ellenőrizni a Sender-fiókodat. Próbáld újra."
+
+#: includes/Sender_WooCommerce.php:176
+msgid "Subscribed to newsletter"
+msgstr "Feliratkozott a hírlevélre"
+
+#: includes/Sender_WooCommerce.php:184
+msgid "You should ask your customers for permission before you subscribe them to your marketing emails."
+msgstr "Kérd a vásárlóid hozzájárulását, mielőtt feliratkoztatod őket a marketingcélú leveleidre."
+
+#: templates/forms-guide.php:12
+#: templates/settings.php:176
+msgid "Forms"
+msgstr "Űrlapok"
+
+#: templates/forms-guide.php:13
+msgid "Add an active embedded form from Sender to your WordPress site."
+msgstr "Adj hozzá egy aktív, beágyazott Sender-űrlapot a WordPress-webhelyedhez."
+
+#: templates/forms-guide.php:16
+msgid "Manage forms in Sender"
+msgstr "Űrlapok kezelése a Senderben"
+
+#: templates/forms-guide.php:20
+msgid "Add a form to WordPress"
+msgstr "Űrlap hozzáadása a WordPresshez"
+
+#: templates/forms-guide.php:25
+msgid "Block editor"
+msgstr "Blokkszerkesztő"
+
+#. translators: %s: Sender form block name.
+#: templates/forms-guide.php:28
+#, php-format
+msgid "Open a page or post, insert %s, and select your form."
+msgstr "Nyiss meg egy oldalt vagy bejegyzést, illeszd be a következő blokkot: %s, majd válaszd ki az űrlapot."
+
+#: templates/forms-guide.php:35
+msgid "WordPress widgets"
+msgstr "WordPress-widgetek"
+
+#. translators: %1$s: WordPress Widgets menu path. %2$s: Sender form widget name.
+#: templates/forms-guide.php:38
+#, php-format
+msgid "If your theme has widget areas, go to %1$s, add %2$s, and select your form."
+msgstr "Ha a sablonod tartalmaz widgetterületeket, nyisd meg a következő menüpontot: %1$s. Add hozzá a következő widgetet: %2$s, majd válaszd ki az űrlapot."
+
+#: templates/forms-guide.php:39
+msgid "Appearance → Widgets"
+msgstr "Megjelenés → Widgetek"
+
+#: templates/forms-guide.php:46
+msgid "Divi Builder"
+msgstr "Divi Builder"
+
+#. translators: %s: Sender form module name.
+#: templates/forms-guide.php:49
+#, php-format
+msgid "Add the %s module and select your form in its settings."
+msgstr "Add hozzá a következő modult: %s, majd válaszd ki az űrlapot a modul beállításaiban."
+
+#: templates/forms-guide.php:58
+msgid "Form missing?"
+msgstr "Hiányzik egy űrlap?"
+
+#: templates/forms-guide.php:59
+msgid "Check that it’s an active embedded form in Sender. Then reopen your editor."
+msgstr "Ellenőrizd a Senderben, hogy aktív, beágyazott űrlapról van-e szó. Ezután nyisd meg újra a szerkesztőt."
+
+#: templates/Sender_Templates_Loader.php:242
+msgid "Unable to create the support file. Please try again."
+msgstr "Nem sikerült létrehozni a támogatási fájlt. Próbáld újra."
+
+#: templates/settings.php:13
+msgid "A one-time store update is running in the background."
+msgstr "Az áruház egyszeri frissítése fut a háttérben."
+
+#: templates/settings.php:14
+msgid "The store update has not finished. You can resume it below."
+msgstr "Az áruház frissítése még nem fejeződött be. Alább folytathatod."
+
+#: templates/settings.php:15
+msgid "Cart link check completed."
+msgstr "A kosárhivatkozások ellenőrzése befejeződött."
+
+#: templates/settings.php:16
+msgid "No saved cart updates needed."
+msgstr "A mentett kosarak nem igényelnek frissítést."
+
+#: templates/settings.php:17
+msgid "Connect your store to continue this update."
+msgstr "A frissítés folytatásához csatlakoztasd az áruházadat."
+
+#: templates/settings.php:18
+msgid "Could not resume the update. Please try again."
+msgstr "Nem sikerült folytatni a frissítést. Próbáld újra."
+
+#: templates/settings.php:19
+#, php-format
+msgid "Cart updates sent: %s"
+msgstr "Elküldött kosárfrissítések: %s"
+
+#: templates/settings.php:23
+#: templates/settings.php:34
+msgid "Cancelling sync. Waiting for the worker to stop before another sync can start."
+msgstr "A szinkronizálás megszakítása folyamatban van. Új szinkronizálás akkor indítható, ha a háttérfolyamat leállt."
+
+#: templates/settings.php:24
+#: templates/settings.php:35
+msgid "Sync cancelled. Data already sent to Sender has been kept."
+msgstr "A szinkronizálás megszakítva. A Senderbe már elküldött adatok megmaradtak."
+
+#: templates/settings.php:26
+msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
+msgstr "A követés ki van kapcsolva. A vásárlók és a rendelések szinkronizálásához kapcsold be a Beállítások lapon."
+
+#: templates/settings.php:27
+msgid "Sync is queued and waiting to start."
+msgstr "A szinkronizálás várólistára került, és indításra vár."
+
+#: templates/settings.php:28
+msgid "Preparing your shop data for sync."
+msgstr "Az áruház adatainak előkészítése szinkronizáláshoz."
+
+#: templates/settings.php:29
+msgid "Syncing customers with Sender."
+msgstr "Vásárlók szinkronizálása a Senderrel."
+
+#: templates/settings.php:30
+msgid "Syncing orders with Sender."
+msgstr "Rendelések szinkronizálása a Senderrel."
+
+#: templates/settings.php:31
+msgid "Sync stopped before completion. Check the sync log and try again."
+msgstr "A szinkronizálás idő előtt leállt. Ellenőrizd a szinkronizálási naplót, és próbáld újra."
+
+#: templates/settings.php:32
+#: templates/settings.php:44
+msgid "Sync completed successfully."
+msgstr "A szinkronizálás sikeresen befejeződött."
+
+#: templates/settings.php:33
+msgid "Sync completion could not be confirmed."
+msgstr "Nem sikerült megerősíteni a szinkronizálás befejezését."
+
+#: templates/settings.php:36
+msgid "Could not request cancellation. Please try again."
+msgstr "Nem sikerült kérni a megszakítást. Próbáld újra."
+
+#: templates/settings.php:39
+msgid "Sync is queued."
+msgstr "A szinkronizálás várólistán van."
+
+#: templates/settings.php:40
+msgid "Sync is in progress."
+msgstr "A szinkronizálás folyamatban van."
+
+#: templates/settings.php:41
+msgid "Sync is being cancelled."
+msgstr "A szinkronizálás megszakítása folyamatban van."
+
+#: templates/settings.php:42
+msgid "Sync was cancelled."
+msgstr "A szinkronizálás megszakítva."
+
+#: templates/settings.php:43
+#: templates/settings.php:45
+msgid "Sync needs attention."
+msgstr "A szinkronizálás ellenőrzést igényel."
+
+#: templates/Sender_Templates_Loader.php:341
+msgid "Automatic database setup retries have paused. After fixing the database issue, reopen Sender settings after five minutes to retry."
+msgstr "Az adatbázis beállításának automatikus újrapróbálkozásai szünetelnek. Az adatbázisprobléma elhárítása után várjon öt percet, majd az újrapróbálkozáshoz nyissa meg újra a Sender beállításait."
+
+#: templates/Sender_Templates_Loader.php:338
+msgid "Existing carts reference missing owners. Restore the Sender users table from a matching backup of this site."
+msgstr "A meglévő kosarak hiányzó felhasználókra hivatkoznak. Állítsa vissza a Sender felhasználói tábláját a webhely megfelelő biztonsági mentéséből."
+
+#: templates/Sender_Templates_Loader.php:340
+msgid "Sender could not finish setting up its database tables. It will retry automatically. If this message persists, contact your hosting provider or Sender support."
+msgstr "A Sender nem tudta befejezni az adatbázistáblái beállítását. Automatikusan újrapróbálkozik. Ha ez az üzenet továbbra is megjelenik, fordulj a tárhelyszolgáltatódhoz vagy a Sender ügyfélszolgálatához."
+
+#: templates/settings.php:64
+msgid "View sync status"
+msgstr "A szinkronizálás állapotának megtekintése"
+
+#: templates/settings.php:75
+#: templates/settings.php:110
+msgid "Sender logo"
+msgstr "Sender-logó"
+
+#: templates/settings.php:82
+msgid "Enter your API key"
+msgstr "Add meg az API-kulcsodat"
+
+#: templates/settings.php:86
+msgid "Paste your API key here"
+msgstr "Illeszd be ide az API-kulcsodat"
+
+#: templates/settings.php:90
+msgid "Begin"
+msgstr "Kezdés"
+
+#: templates/settings.php:95
+#: templates/settings.php:508
+msgid "Click here"
+msgstr "Kattints ide"
+
+#: templates/settings.php:97
+msgid "if you are not sure where to find it"
+msgstr "ha nem tudod, hol találod"
+
+#: templates/settings.php:122
+msgid "Connected account"
+msgstr "Csatlakoztatott fiók"
+
+#: templates/settings.php:132
+msgid "Change user"
+msgstr "Felhasználóváltás"
+
+#: templates/settings.php:137
+msgid "Confirm Delete"
+msgstr "Törlés megerősítése"
+
+#: templates/settings.php:142
+msgid "This will disconnect the store from your Sender account."
+msgstr "Ezzel leválasztod az áruházat a Sender-fiókodról."
+
+#: templates/settings.php:151
+msgid "Delete subscribers associated with this store"
+msgstr "Az áruházhoz kapcsolódó feliratkozók törlése"
+
+#: templates/settings.php:156
+msgid "No"
+msgstr "Nem"
+
+#: templates/settings.php:161
+msgid "Yes"
+msgstr "Igen"
+
+#: templates/settings.php:173
+msgid "Sender settings"
+msgstr "A Sender beállításai"
+
+#: templates/settings.php:174
+msgid "Settings"
+msgstr "Beállítások"
+
+#: templates/settings.php:175
+msgid "Sync"
+msgstr "Szinkronizálás"
+
+#: templates/settings.php:177
+#: templates/settings.php:514
+msgid "Support"
+msgstr "Támogatás"
+
+#: templates/settings.php:181
+msgid "Store settings"
+msgstr "Áruházbeállítások"
+
+#: templates/settings.php:184
+msgid "Tracking and groups"
+msgstr "Követés és csoportok"
+
+#: templates/settings.php:199
+msgid "Enable tracking"
+msgstr "Követés engedélyezése"
+
+#: templates/settings.php:205
+#: templates/settings.php:272
+#: templates/settings.php:368
+msgid "Tip:"
+msgstr "Tipp:"
+
+#: templates/settings.php:206
+msgid "Enabling tracking allows the plugin to monitor customer activity such as cart behavior and checkout progress."
+msgstr "A követés bekapcsolásával a bővítmény figyelemmel kísérheti a vásárlók tevékenységét, például a kosár módosításait és a rendelés lépéseit."
+
+#: templates/settings.php:208
+msgid "When enabled, new carts and subscriber profiles will be automatically created and updated in real time."
+msgstr "Ha a követés be van kapcsolva, az új kosarak és a feliratkozói profilok automatikusan, valós időben jönnek létre és frissülnek."
+
+#: templates/settings.php:216
+msgid "Save Customers who made a purchase to:"
+msgstr "A vásárlást végző ügyfelek mentése ide:"
+
+#: templates/settings.php:225
+#: templates/settings.php:246
+#: templates/settings.php:611
+msgid "Select a list"
+msgstr "Válassz listát"
+
+#: templates/settings.php:238
+msgid "Save New registrations to:"
+msgstr "Az újonnan regisztrálók mentése ide:"
+
+#: templates/settings.php:266
+msgid "Assign registration group by user role"
+msgstr "Csoport hozzárendelése regisztrációkor a felhasználói szerepkör alapján"
+
+#: templates/settings.php:273
+msgid "WordPress includes built-in roles like <em>Administrator</em>, <em>Editor</em>, and <em>Subscriber</em>."
+msgstr "A WordPress beépített szerepkörei közé tartozik például az <em>Adminisztrátor</em>, a <em>Szerkesztő</em> és a <em>Feliratkozó</em>."
+
+#: templates/settings.php:274
+msgid "WooCommerce adds roles such as <em>Customer</em> and <em>Shop Manager</em>."
+msgstr "A WooCommerce további szerepköröket is létrehoz, például a <em>Vásárló</em> és a <em>Bolt kezelő</em> szerepkört."
+
+#: templates/settings.php:276
+msgid "When this option is enabled, new users will automatically be assigned to a Sender group based on their role."
+msgstr "Ha ez a lehetőség aktív, az új felhasználók a szerepkörük alapján automatikusan egy Sender-csoportba kerülnek."
+
+#: templates/settings.php:279
+msgid "These role-to-group mappings will also be used when exporting your store data to the Sender application."
+msgstr "A szerepkörök és a csoportok összerendelése az áruház adatainak Senderbe exportálásakor is érvényesül."
+
+#: templates/settings.php:282
+msgid "Note: Enabling role-based group mapping will disable the \"Save New registrations to\" option, since both options cannot be active at the same time."
+msgstr "Megjegyzés: a szerepkör szerinti csoportosítás bekapcsolása letiltja „Az újonnan regisztrálók mentése ide” beállítást. A két lehetőség egyszerre nem használható."
+
+#: templates/settings.php:290
+msgid "User Role"
+msgstr "Felhasználói szerepkör"
+
+#: templates/settings.php:291
+msgid "Sender Group"
+msgstr "Sender-csoport"
+
+#: templates/settings.php:305
+#: templates/settings.php:613
+msgid "Select role"
+msgstr "Válassz szerepkört"
+
+#: templates/settings.php:314
+#: templates/settings.php:614
+msgid "Select group"
+msgstr "Válassz csoportot"
+
+#: templates/settings.php:323
+#: templates/settings.php:615
+msgid "Remove"
+msgstr "Eltávolítás"
+
+#: templates/settings.php:331
+msgid "No role mappings."
+msgstr "Nincsenek szerepkör-hozzárendelések."
+
+#: templates/settings.php:336
+msgid "Add Role Mapping"
+msgstr "Szerepkör-hozzárendelés hozzáadása"
+
+#: templates/settings.php:339
+msgid "To add role mappings, enable “Assign registration group by user role” above."
+msgstr "Szerepkörök hozzárendeléséhez kapcsold be fent a „Csoport hozzárendelése regisztrációkor a felhasználói szerepkör alapján” lehetőséget."
+
+#: templates/settings.php:346
+msgid "Newsletter preferences"
+msgstr "Hírlevél-beállítások"
+
+#: templates/settings.php:347
+msgid "Enable tracking must be active"
+msgstr "A követést be kell kapcsolni"
+
+#: templates/settings.php:362
+msgid "Show subscription checkbox on checkout and registration pages"
+msgstr "Feliratkozási jelölőnégyzet megjelenítése a pénztárnál és a regisztrációs oldalon"
+
+#: templates/settings.php:369
+msgid "When enabled, all new users — including those signing up or logging in via third-party plugins like <em>Nextend Social Login</em> — are automatically added to your selected Sender list or role-based group."
+msgstr "Ha ez a lehetőség aktív, minden új felhasználó automatikusan bekerül a kiválasztott Sender-listába vagy a szerepköréhez tartozó csoportba. Ez azokra is vonatkozik, akik például a <em>Nextend Social Login</em> bővítménnyel regisztrálnak vagy jelentkeznek be."
+
+#: templates/settings.php:371
+msgid "When disabled, no subscriber is created during registration or login, regardless of opt-in value."
+msgstr "Ha ez a lehetőség ki van kapcsolva, regisztrációkor vagy bejelentkezéskor a feliratkozási választástól függetlenül nem jön létre feliratkozó."
+
+#: templates/settings.php:374
+msgid "Note: This only applies to users who register without adding items to their cart. Once a cart is created, Sender still adds the user with active transactional email status for automations like cart recovery and advance filters"
+msgstr "Megjegyzés: ez csak azokra vonatkozik, akik anélkül regisztrálnak, hogy bármit a kosarukba tennének. A kosár létrejötte után a Sender aktív tranzakciós e-mail-státusszal adja hozzá a felhasználót, többek között a kosár-helyreállításhoz és a speciális szűrőkhöz."
+
+#: templates/settings.php:392
+msgid "Pre-check subscription box on checkout and registration"
+msgstr "A feliratkozási jelölőnégyzet alapértelmezett bejelölése fizetéskor és regisztrációkor"
+
+#: templates/settings.php:394
+msgid "Requires \"Show subscription checkbox\" enabled."
+msgstr "Ehhez engedélyezni kell a feliratkozási jelölőnégyzet megjelenítését."
+
+#: templates/settings.php:402
+msgid "Subscription checkbox label text"
+msgstr "A feliratkozási jelölőnégyzet felirata"
+
+#: templates/settings.php:408
+msgid "e.g. Subscribe to our newsletter"
+msgstr "Pl. Iratkozz fel hírlevelünkre"
+
+#: templates/settings.php:412
+msgid "This text appears next to the subscription checkbox on checkout and registration pages. You can customize it to better match your brand voice."
+msgstr "Ez a szöveg a pénztárnál és a regisztrációs oldalon jelenik meg a feliratkozási jelölőnégyzet mellett. A márkád hangvételéhez igazíthatod."
+
+#: templates/settings.php:423
+msgid "Save settings"
+msgstr "Beállítások mentése"
+
+#: templates/settings.php:428
+#: templates/settings.php:455
+msgid "Sync with Sender"
+msgstr "Szinkronizálás a Senderrel"
+
+#: templates/settings.php:441
+msgid "Import all subscribers and orders from your WooCommerce store into your Sender account."
+msgstr "Importáld a WooCommerce-áruházad összes feliratkozóját és rendelését a Sender-fiókodba."
+
+#: templates/settings.php:447
+msgid "Sync status"
+msgstr "A szinkronizálás állapota"
+
+#: templates/settings.php:449
+msgid "Status updates automatically, no refresh needed."
+msgstr "Az állapot automatikusan frissül. Az oldalt nem kell újratölteni."
+
+#: templates/settings.php:460
+msgid "Cancel sync"
+msgstr "Szinkronizálás megszakítása"
+
+#: templates/settings.php:466
+msgid "See your store information"
+msgstr "Az áruház adatainak megtekintése"
+
+#: templates/settings.php:467
+msgid "Last successful sync:"
+msgstr "Utolsó sikeres szinkronizálás:"
+
+#: templates/settings.php:473
+msgid "Download the sync log to check progress or troubleshoot issues."
+msgstr "Töltsd le a szinkronizálási naplót a folyamat ellenőrzéséhez vagy a hibák elhárításához."
+
+#: templates/settings.php:476
+msgid "Download Sync Log"
+msgstr "Szinkronizálási napló letöltése"
+
+#: templates/settings.php:480
+msgid "Cancellation stops remaining work. Data already sent to Sender is kept."
+msgstr "A megszakítás leállítja a hátralévő feladatokat. A Senderbe már elküldött adatok megmaradnak."
+
+#: templates/settings.php:489
+msgid "Store update"
+msgstr "Áruház frissítése"
+
+#: templates/settings.php:491
+msgid "Keeps existing store data compatible with this plugin version."
+msgstr "Biztosítja, hogy az áruház meglévő adatai kompatibilisek legyenek a bővítmény ezen verziójával."
+
+#: templates/settings.php:501
+msgid "Resume update"
+msgstr "Frissítés folytatása"
+
+#: templates/settings.php:510
+msgid "for documentation of WooCommerce plugin"
+msgstr "a WooCommerce-bővítmény dokumentációjának megtekintéséhez"
+
+#: templates/settings.php:517
+msgid "Contacting Sender support? Download and attach this ZIP with your configuration details, latest sync log, and store update status."
+msgstr "A Sender ügyfélszolgálatához fordulsz? Töltsd le és csatold ezt a ZIP-fájlt. Tartalmazza a beállításaidat, a legutóbbi szinkronizálási naplót és az áruház frissítésének állapotát."
+
+#: templates/settings.php:522
+msgid "Download support file"
+msgstr "Támogatási fájl letöltése"
+
+#: templates/settings.php:610
+msgid "This field cannot be empty."
+msgstr "Ez a mező nem maradhat üresen."
+
+#: templates/settings.php:612
+msgid "Select an option"
+msgstr "Válassz egy lehetőséget"
+
+#: templates/widget_options.php:3
+msgid "Select form"
+msgstr "Űrlap kiválasztása"
+
+#: templates/widget_options.php:6
+msgid "Select your form"
+msgstr "Válaszd ki az űrlapodat"
+
+#: uninstall.php:43
+msgid "Could not preserve Sender cart IDs. Please retry deleting the plugin."
+msgstr "Nem sikerült megőrizni a Sender kosárazonosítóit. Próbáld meg újra törölni a bővítményt."

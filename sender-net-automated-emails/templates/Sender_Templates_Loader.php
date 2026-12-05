@@ -274,7 +274,17 @@ class Sender_Templates_Loader
         $info['php_version']        = phpversion();
         $info['server']             = $_SERVER['SERVER_SOFTWARE'] ?? '';
 
-        $info['plugin_version'] = get_option('sender_plugin_version');
+        $info['plugin_version'] = SENDER_PLUGIN_VERSION;
+        $retryAfter = (int) get_option('sender_schema_retry_after');
+        if ($retryAfter > 0) {
+            $info['database_setup'] = [
+                'status' => 'pending',
+                'retry_after_utc' => gmdate('Y-m-d H:i:s', $retryAfter),
+            ];
+            if (Sender_Automated_Emails::schemaRetriesPaused()) {
+                $info['database_setup']['status'] = 'awaiting_admin_retry';
+            }
+        }
 
         $theme = wp_get_theme();
         $info['active_theme'] = [
@@ -323,6 +333,17 @@ class Sender_Templates_Loader
         }
 
         return print_r($info, true);
+    }
+
+    public static function databaseSetupWarning(): string
+    {
+        $manual = Sender_Automated_Emails::schemaRetriesPaused()
+            ? __('Automatic database setup retries have paused. After fixing the database issue, reopen Sender settings after five minutes to retry.', 'sender-net-automated-emails') : '';
+        if ((new Sender_Repository())->needsCartOwnerRestore()) {
+            return trim(__('Existing carts reference missing owners. Restore the Sender users table from a matching backup of this site.', 'sender-net-automated-emails') . ' ' . $manual);
+        }
+        if ($manual !== '') return $manual;
+        return __('Sender could not finish setting up its database tables. It will retry automatically. If this message persists, contact your hosting provider or Sender support.', 'sender-net-automated-emails');
     }
 
 }

@@ -50,14 +50,14 @@ class Sender_Shop_Export
             && function_exists('as_has_scheduled_action') && did_action('action_scheduler_init');
     }
 
-    public static function nextScheduled(array $job, &$source = null)
+    public static function nextScheduled(array $job, &$source = null, $observedBatch = null)
     {
         if (empty($job['job_id'])) return false;
         $args = [$job['job_id'], (int) ($job['work_seq'] ?? 0)];
         $next = wp_next_scheduled(self::CRON_ACTION, $args);
         $source = $next ? 'wp_cron_batch' : null;
         if (self::schedulerAvailable()) {
-            $scheduled = as_next_scheduled_action(self::ACTION, $args, self::GROUP);
+            $scheduled = $observedBatch ?? as_next_scheduled_action(self::ACTION, $args, self::GROUP);
             // A running or undated async action returns true. Prefer a known due time when both queues have work.
             if ($scheduled !== false && (!$next || (is_int($scheduled) && $scheduled <= $next))) {
                 $source = 'action_scheduler_batch';
@@ -77,7 +77,8 @@ class Sender_Shop_Export
         }
         if (($state['status'] ?? '') !== 'queued') return false;
         $job = Sender_Helper::claimSyncJob($reason, $this->initialState());
-        $this->recordWorker($reason);
+        // The legacy starter schedules sequence zero. Only a batch callback records its sequence.
+        $this->recordWorker($reason, $job['job_id'] ?? null, null);
         if (!$job) return false;
         wp_clear_scheduled_hook('sender_export_shop_data_cron');
         $this->exporter->logShopExport('Start', 'Resumable shop export scheduled.');
@@ -208,11 +209,11 @@ class Sender_Shop_Export
         if (($job['format'] ?? null) === 2 && !empty($job['job_id'])) $this->recover($job['job_id']);
     }
 
-    private function recordWorker(string $reason): void
+    private function recordWorker(string $reason, ?string $jobId, ?int $sequence): void
     {
         update_option(Sender_Helper::SYNC_WORKER_DEBUG_OPTION, ['entered_at_utc' => gmdate('Y-m-d H:i:s'),
             'source' => defined('DOING_CRON') && DOING_CRON ? 'wp_cron' : 'action_scheduler',
-            'claim_result' => $reason], false);
+            'claim_result' => $reason, 'job_id' => $jobId, 'work_seq' => $sequence], false);
     }
 
     private function save(array $values): array
@@ -253,7 +254,7 @@ class Sender_Shop_Export
             return array_merge($current, ['status' => 'running', 'attempt_id' => $token,
                 'lease_until' => time() + self::LEASE_SECONDS, 'updated_at' => current_time('mysql')]);
         });
-        $this->recordWorker($job ? 'claimed' : 'not_claimed');
+        $this->recordWorker($job ? 'claimed' : 'not_claimed', $jobId, (int) $sequence);
         if (!$job) return;
         $this->job = $job;
         $released = false;

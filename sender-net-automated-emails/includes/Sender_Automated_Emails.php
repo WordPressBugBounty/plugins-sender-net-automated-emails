@@ -33,6 +33,7 @@ class Sender_Automated_Emails
 
     public $senderBaseFile;
     public $senderApi;
+    private $networkInstaller;
 
     public function __construct($senderBaseFile)
     {
@@ -51,26 +52,19 @@ class Sender_Automated_Emails
             require_once("Sender_Repository.php");
         }
 
-        register_activation_hook($senderBaseFile, function () {
-            (new Sender_Repository())->senderCreateTables();
-            update_option('sender_plugin_version', SENDER_PLUGIN_VERSION);
-        });
-
-        add_action('plugins_loaded', function () {
-            $installed_version = get_option('sender_plugin_version');
-            if ($installed_version !== SENDER_PLUGIN_VERSION) {
-                if (!class_exists('Sender_Repository')) {
-                    require_once plugin_dir_path(__FILE__) . 'includes/Sender_Repository.php';
-                }
-
-                $this->runMaintenanceTask();
-
-                $success = (new Sender_Repository())->addSenderSubscriberId();
-                if ($success) {
-                    update_option('sender_plugin_version', SENDER_PLUGIN_VERSION);
-                }
+        register_activation_hook($senderBaseFile, function ($networkWide = false) {
+            if (!$networkWide) {
+                $this->installSiteTables();
             }
         });
+
+        if (is_multisite()) {
+            require_once __DIR__ . '/Sender_Network_Installer.php';
+            $this->networkInstaller = new Sender_Network_Installer($this);
+        }
+
+        add_action('plugins_loaded', [$this, 'maybeUpgradeSiteTables']);
+        add_action('load-toplevel_page_sender-settings', [$this, 'maybeUpgradeSiteTables']);
 
         $this->senderEnqueueStyles();
         $this->senderCreateSettingsTemplates();
@@ -542,6 +536,63 @@ class Sender_Automated_Emails
     public function getAvailableSettings()
     {
         return $this->availableSettings;
+    }
+
+    public function installSiteTables(): void
+    {
+        $repository = new Sender_Repository();
+        $installed = is_multisite() ? $repository->ensureSiteTables() : $repository->senderCreateTables();
+        $this->recordSiteTableResult($installed);
+    }
+
+    public function maybeUpgradeSiteTables(): void
+    {
+        $copiedOrUninitialized = is_multisite()
+            && (int) get_option('sender_schema_site_id') !== get_current_blog_id();
+        if (get_option('sender_plugin_version') === SENDER_PLUGIN_VERSION && !$copiedOrUninitialized) {
+            return;
+        }
+        $retryAfter = (int) get_option('sender_schema_retry_after');
+        if ($retryAfter > time() || ($retryAfter && self::schemaRetriesPaused()
+            && !doing_action('load-toplevel_page_sender-settings'))) {
+            return;
+        }
+
+        $this->runMaintenanceTask();
+        $repository = new Sender_Repository();
+        $installed = $repository->upgradeSiteTables();
+        $this->recordSiteTableResult($installed);
+    }
+
+    public static function schemaRetriesPaused(): bool
+    {
+        return get_option('sender_schema_manual_retry') === get_current_blog_id() . ':' . SENDER_PLUGIN_VERSION;
+    }
+
+    private function recordSiteTableResult(bool $installed): void
+    {
+        if (!$installed) {
+            $alreadyFailed = (bool) get_option('sender_schema_retry_after');
+            $retryAfter = time() + 5 * MINUTE_IN_SECONDS;
+            if ($alreadyFailed) {
+                update_option('sender_schema_manual_retry', get_current_blog_id() . ':' . SENDER_PLUGIN_VERSION, false);
+            }
+            update_option('sender_schema_retry_after', $retryAfter, false);
+            // A failed reactivation must supersede this site's previous successful setup.
+            if (get_option('sender_plugin_version') === SENDER_PLUGIN_VERSION) {
+                delete_option(is_multisite() ? 'sender_schema_site_id' : 'sender_plugin_version');
+            }
+            if (!$alreadyFailed && $this->networkInstaller) {
+                $this->networkInstaller->scheduleSiteRetry($retryAfter);
+            }
+            return;
+        }
+        update_option('sender_plugin_version', SENDER_PLUGIN_VERSION);
+        if (is_multisite()) {
+            update_option('sender_schema_site_id', get_current_blog_id());
+        }
+        delete_option('sender_schema_retry_after');
+        delete_option('sender_schema_manual_retry');
     }
 
     private function runMaintenanceTask(): void

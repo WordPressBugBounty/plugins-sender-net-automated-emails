@@ -4,7 +4,7 @@ Tags: email marketing, signup forms, newsletter, email automation, popup
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 2.12.5
+Stable tag: 2.12.6
 License: GPLv3 or later License
 URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -502,3 +502,7 @@ purchased
 * Added instructions for embedding Sender forms in WordPress, with a Forms tab for WooCommerce sites.
 = 2.12.5 =
 * Require tracking to sync historical WooCommerce customers and orders with Sender.
+= 2.12.6 2026-12-05 =
+* Added settings translations for Dutch, French, German (Germany and Austria), Greek, Hungarian, Italian, Lithuanian, Persian, Polish, Portuguese (Brazil and Portugal), and Romanian. Updated Spanish.
+* Fixed missing Sender tables on WordPress Multisite subsites.
+* Added support diagnostics for stalled WooCommerce exports.

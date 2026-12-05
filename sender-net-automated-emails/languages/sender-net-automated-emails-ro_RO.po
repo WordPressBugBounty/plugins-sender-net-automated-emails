@@ -1,0 +1,551 @@
+# Copyright (C) 2026 Sender.net
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sender Net Automated Emails 2.12.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sender-net-automated-emails/\n"
+"POT-Creation-Date: 2026-12-04 16:13+0000\n"
+"PO-Revision-Date: 2026-12-04 22:50+0000\n"
+"Last-Translator: Sender\n"
+"Language-Team: Romanian\n"
+"Language: ro_RO\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sender-net-automated-emails\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : (n == 0 || (n % 100 >= 2 && n % 100 <= 19)) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: sender.php:8
+msgid "Sender.net email marketing"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: sender.php:9
+#: sender.php:13
+msgid "https://sender.net"
+msgstr ""
+
+#. Description of the plugin
+#: sender.php:10
+msgid "If you're looking for a plugin that will turn your email & SMS marketing into a highly-profitable marketing channel — look no further, Sender's here to help. User-friendly and a super effective tool that will ease your marketing efforts instantly."
+msgstr ""
+
+#. Author of the plugin
+#: sender.php:12
+msgid "Sender"
+msgstr ""
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:14
+#: templates/forms-guide.php:50
+msgid "Sender.net Form"
+msgstr "Formular Sender.net"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:29
+msgid "Form"
+msgstr "Formular"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:33
+msgid "Select the embedded form to display in the page"
+msgstr "Alege formularul încorporat care va fi afișat în pagină."
+
+#: includes/Sender_API.php:113
+msgid "Could not connect to Sender. Please try again."
+msgstr "Conectarea la Sender a eșuat. Încearcă din nou."
+
+#: includes/Sender_API.php:120
+msgid "Incorrect API key."
+msgstr "Cheia API este incorectă."
+
+#: includes/Sender_API.php:128
+#: includes/Sender_Automated_Emails.php:184
+msgid "Could not verify your Sender account. Please try again."
+msgstr "Contul tău Sender nu a putut fi verificat. Încearcă din nou."
+
+#: includes/Sender_WooCommerce.php:176
+msgid "Subscribed to newsletter"
+msgstr "Abonat la buletinul informativ"
+
+#: includes/Sender_WooCommerce.php:184
+msgid "You should ask your customers for permission before you subscribe them to your marketing emails."
+msgstr "Cere acordul clienților înainte de a-i abona la e-mailurile tale de marketing."
+
+#: templates/forms-guide.php:12
+#: templates/settings.php:176
+msgid "Forms"
+msgstr "Formulare"
+
+#: templates/forms-guide.php:13
+msgid "Add an active embedded form from Sender to your WordPress site."
+msgstr "Adaugă pe site-ul tău WordPress un formular încorporat activ din Sender."
+
+#: templates/forms-guide.php:16
+msgid "Manage forms in Sender"
+msgstr "Gestionează formularele în Sender"
+
+#: templates/forms-guide.php:20
+msgid "Add a form to WordPress"
+msgstr "Adaugă un formular în WordPress"
+
+#: templates/forms-guide.php:25
+msgid "Block editor"
+msgstr "Editor de blocuri"
+
+#. translators: %s: Sender form block name.
+#: templates/forms-guide.php:28
+#, php-format
+msgid "Open a page or post, insert %s, and select your form."
+msgstr "Deschide o pagină sau un articol, inserează %s și alege formularul."
+
+#: templates/forms-guide.php:35
+msgid "WordPress widgets"
+msgstr "Piese WordPress"
+
+#. translators: %1$s: WordPress Widgets menu path. %2$s: Sender form widget name.
+#: templates/forms-guide.php:38
+#, php-format
+msgid "If your theme has widget areas, go to %1$s, add %2$s, and select your form."
+msgstr "Dacă tema are zone pentru piese, mergi la %1$s, adaugă %2$s și alege formularul."
+
+#: templates/forms-guide.php:39
+msgid "Appearance → Widgets"
+msgstr "Aspect → Piese"
+
+#: templates/forms-guide.php:46
+msgid "Divi Builder"
+msgstr "Divi Builder"
+
+#. translators: %s: Sender form module name.
+#: templates/forms-guide.php:49
+#, php-format
+msgid "Add the %s module and select your form in its settings."
+msgstr "Adaugă modulul %s și alege formularul în setările modulului."
+
+#: templates/forms-guide.php:58
+msgid "Form missing?"
+msgstr "Lipsește un formular?"
+
+#: templates/forms-guide.php:59
+msgid "Check that it’s an active embedded form in Sender. Then reopen your editor."
+msgstr "Verifică în Sender dacă formularul este încorporat și activ. Apoi redeschide editorul."
+
+#: templates/Sender_Templates_Loader.php:242
+msgid "Unable to create the support file. Please try again."
+msgstr "Fișierul pentru asistență nu a putut fi creat. Încearcă din nou."
+
+#: templates/settings.php:13
+msgid "A one-time store update is running in the background."
+msgstr "În fundal se execută o actualizare unică a magazinului."
+
+#: templates/settings.php:14
+msgid "The store update has not finished. You can resume it below."
+msgstr "Actualizarea magazinului nu s-a încheiat. O poți relua mai jos."
+
+#: templates/settings.php:15
+msgid "Cart link check completed."
+msgstr "Verificarea legăturilor pentru coșuri s-a încheiat."
+
+#: templates/settings.php:16
+msgid "No saved cart updates needed."
+msgstr "Coșurile salvate nu necesită actualizări."
+
+#: templates/settings.php:17
+msgid "Connect your store to continue this update."
+msgstr "Conectează magazinul pentru a continua actualizarea."
+
+#: templates/settings.php:18
+msgid "Could not resume the update. Please try again."
+msgstr "Actualizarea nu a putut fi reluată. Încearcă din nou."
+
+#: templates/settings.php:19
+#, php-format
+msgid "Cart updates sent: %s"
+msgstr "Actualizări de coș trimise: %s"
+
+#: templates/settings.php:23
+#: templates/settings.php:34
+msgid "Cancelling sync. Waiting for the worker to stop before another sync can start."
+msgstr "Sincronizarea se anulează. O nouă sincronizare poate începe după oprirea procesului în curs."
+
+#: templates/settings.php:24
+#: templates/settings.php:35
+msgid "Sync cancelled. Data already sent to Sender has been kept."
+msgstr "Sincronizarea a fost anulată. Datele deja trimise către Sender au fost păstrate."
+
+#: templates/settings.php:26
+msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
+msgstr "Urmărirea este dezactivată. Activeaz-o în Setări pentru a sincroniza clienții și comenzile."
+
+#: templates/settings.php:27
+msgid "Sync is queued and waiting to start."
+msgstr "Sincronizarea este în coada de așteptare. Încă nu a început."
+
+#: templates/settings.php:28
+msgid "Preparing your shop data for sync."
+msgstr "Se pregătesc datele magazinului pentru sincronizare."
+
+#: templates/settings.php:29
+msgid "Syncing customers with Sender."
+msgstr "Se sincronizează clienții cu Sender."
+
+#: templates/settings.php:30
+msgid "Syncing orders with Sender."
+msgstr "Se sincronizează comenzile cu Sender."
+
+#: templates/settings.php:31
+msgid "Sync stopped before completion. Check the sync log and try again."
+msgstr "Sincronizarea s-a oprit înainte de finalizare. Verifică jurnalul de sincronizare și încearcă din nou."
+
+#: templates/settings.php:32
+#: templates/settings.php:44
+msgid "Sync completed successfully."
+msgstr "Sincronizarea s-a încheiat cu succes."
+
+#: templates/settings.php:33
+msgid "Sync completion could not be confirmed."
+msgstr "Finalizarea sincronizării nu a putut fi confirmată."
+
+#: templates/settings.php:36
+msgid "Could not request cancellation. Please try again."
+msgstr "Anularea nu a putut fi solicitată. Încearcă din nou."
+
+#: templates/settings.php:39
+msgid "Sync is queued."
+msgstr "Sincronizarea este în coada de așteptare."
+
+#: templates/settings.php:40
+msgid "Sync is in progress."
+msgstr "Sincronizare în curs."
+
+#: templates/settings.php:41
+msgid "Sync is being cancelled."
+msgstr "Sincronizarea se anulează."
+
+#: templates/settings.php:42
+msgid "Sync was cancelled."
+msgstr "Sincronizarea a fost anulată."
+
+#: templates/settings.php:43
+#: templates/settings.php:45
+msgid "Sync needs attention."
+msgstr "Sincronizarea necesită atenție."
+
+#: templates/Sender_Templates_Loader.php:341
+msgid "Automatic database setup retries have paused. After fixing the database issue, reopen Sender settings after five minutes to retry."
+msgstr "Încercările automate de configurare a bazei de date au fost suspendate. După ce remediați problema, așteptați cinci minute și redeschideți setările Sender pentru a încerca din nou."
+
+#: templates/Sender_Templates_Loader.php:338
+msgid "Existing carts reference missing owners. Restore the Sender users table from a matching backup of this site."
+msgstr "Coșurile existente fac referire la utilizatori care lipsesc. Restaurează tabelul de utilizatori Sender din copia de siguranță corespunzătoare a acestui site."
+
+#: templates/Sender_Templates_Loader.php:340
+msgid "Sender could not finish setting up its database tables. It will retry automatically. If this message persists, contact your hosting provider or Sender support."
+msgstr "Sender nu a putut termina configurarea tabelelor din baza de date. Va încerca din nou automat. Dacă mesajul persistă, contactează furnizorul de găzduire sau echipa de asistență Sender."
+
+#: templates/settings.php:64
+msgid "View sync status"
+msgstr "Vezi starea sincronizării"
+
+#: templates/settings.php:75
+#: templates/settings.php:110
+msgid "Sender logo"
+msgstr "Sigla Sender"
+
+#: templates/settings.php:82
+msgid "Enter your API key"
+msgstr "Introdu cheia API"
+
+#: templates/settings.php:86
+msgid "Paste your API key here"
+msgstr "Lipește cheia API aici"
+
+#: templates/settings.php:90
+msgid "Begin"
+msgstr "Începe"
+
+#: templates/settings.php:95
+#: templates/settings.php:508
+msgid "Click here"
+msgstr "Dă clic aici"
+
+#: templates/settings.php:97
+msgid "if you are not sure where to find it"
+msgstr "dacă nu știi unde să o găsești"
+
+#: templates/settings.php:122
+msgid "Connected account"
+msgstr "Cont conectat"
+
+#: templates/settings.php:132
+msgid "Change user"
+msgstr "Schimbă utilizatorul"
+
+#: templates/settings.php:137
+msgid "Confirm Delete"
+msgstr "Confirmă ștergerea"
+
+#: templates/settings.php:142
+msgid "This will disconnect the store from your Sender account."
+msgstr "Magazinul va fi deconectat de la contul tău Sender."
+
+#: templates/settings.php:151
+msgid "Delete subscribers associated with this store"
+msgstr "Șterge abonații asociați acestui magazin"
+
+#: templates/settings.php:156
+msgid "No"
+msgstr "Nu"
+
+#: templates/settings.php:161
+msgid "Yes"
+msgstr "Da"
+
+#: templates/settings.php:173
+msgid "Sender settings"
+msgstr "Setări Sender"
+
+#: templates/settings.php:174
+msgid "Settings"
+msgstr "Setări"
+
+#: templates/settings.php:175
+msgid "Sync"
+msgstr "Sincronizare"
+
+#: templates/settings.php:177
+#: templates/settings.php:514
+msgid "Support"
+msgstr "Asistență"
+
+#: templates/settings.php:181
+msgid "Store settings"
+msgstr "Setările magazinului"
+
+#: templates/settings.php:184
+msgid "Tracking and groups"
+msgstr "Urmărire și grupuri"
+
+#: templates/settings.php:199
+msgid "Enable tracking"
+msgstr "Activează urmărirea"
+
+#: templates/settings.php:205
+#: templates/settings.php:272
+#: templates/settings.php:368
+msgid "Tip:"
+msgstr "Sfat:"
+
+#: templates/settings.php:206
+msgid "Enabling tracking allows the plugin to monitor customer activity such as cart behavior and checkout progress."
+msgstr "Urmărirea permite modulului să monitorizeze activitatea clienților, de la modificările coșului până la pașii de finalizare a comenzii."
+
+#: templates/settings.php:208
+msgid "When enabled, new carts and subscriber profiles will be automatically created and updated in real time."
+msgstr "Când urmărirea este activă, coșurile noi și profilurile abonaților sunt create și actualizate automat în timp real."
+
+#: templates/settings.php:216
+msgid "Save Customers who made a purchase to:"
+msgstr "Salvează clienții care au cumpărat în:"
+
+#: templates/settings.php:225
+#: templates/settings.php:246
+#: templates/settings.php:611
+msgid "Select a list"
+msgstr "Alege o listă"
+
+#: templates/settings.php:238
+msgid "Save New registrations to:"
+msgstr "Salvează utilizatorii nou înregistrați în:"
+
+#: templates/settings.php:266
+msgid "Assign registration group by user role"
+msgstr "Atribuie grupul la înregistrare în funcție de rolul utilizatorului"
+
+#: templates/settings.php:273
+msgid "WordPress includes built-in roles like <em>Administrator</em>, <em>Editor</em>, and <em>Subscriber</em>."
+msgstr "WordPress include roluri predefinite, precum <em>Administrator</em>, <em>Editor</em> și <em>Abonat</em>."
+
+#: templates/settings.php:274
+msgid "WooCommerce adds roles such as <em>Customer</em> and <em>Shop Manager</em>."
+msgstr "WooCommerce adaugă roluri precum <em>Client</em> și <em>Manager magazin</em>."
+
+#: templates/settings.php:276
+msgid "When this option is enabled, new users will automatically be assigned to a Sender group based on their role."
+msgstr "Când această opțiune este activă, utilizatorii noi sunt atribuiți automat unui grup Sender în funcție de rol."
+
+#: templates/settings.php:279
+msgid "These role-to-group mappings will also be used when exporting your store data to the Sender application."
+msgstr "Aceste asocieri dintre roluri și grupuri se folosesc și la exportul datelor magazinului în Sender."
+
+#: templates/settings.php:282
+msgid "Note: Enabling role-based group mapping will disable the \"Save New registrations to\" option, since both options cannot be active at the same time."
+msgstr "Notă: atribuirea grupurilor după rol dezactivează opțiunea „Salvează utilizatorii nou înregistrați în”. Cele două opțiuni nu pot fi active simultan."
+
+#: templates/settings.php:290
+msgid "User Role"
+msgstr "Rol utilizator"
+
+#: templates/settings.php:291
+msgid "Sender Group"
+msgstr "Grup Sender"
+
+#: templates/settings.php:305
+#: templates/settings.php:613
+msgid "Select role"
+msgstr "Alege un rol"
+
+#: templates/settings.php:314
+#: templates/settings.php:614
+msgid "Select group"
+msgstr "Alege un grup"
+
+#: templates/settings.php:323
+#: templates/settings.php:615
+msgid "Remove"
+msgstr "Elimină"
+
+#: templates/settings.php:331
+msgid "No role mappings."
+msgstr "Nu există asocieri de roluri."
+
+#: templates/settings.php:336
+msgid "Add Role Mapping"
+msgstr "Adaugă o asociere de rol"
+
+#: templates/settings.php:339
+msgid "To add role mappings, enable “Assign registration group by user role” above."
+msgstr "Pentru a adăuga asocieri, activează mai sus opțiunea „Atribuie grupul la înregistrare în funcție de rolul utilizatorului”."
+
+#: templates/settings.php:346
+msgid "Newsletter preferences"
+msgstr "Preferințe pentru buletinul informativ"
+
+#: templates/settings.php:347
+msgid "Enable tracking must be active"
+msgstr "Urmărirea trebuie să fie activată"
+
+#: templates/settings.php:362
+msgid "Show subscription checkbox on checkout and registration pages"
+msgstr "Arată caseta de abonare pe paginile de finalizare a comenzii și de înregistrare"
+
+#: templates/settings.php:369
+msgid "When enabled, all new users — including those signing up or logging in via third-party plugins like <em>Nextend Social Login</em> — are automatically added to your selected Sender list or role-based group."
+msgstr "Când opțiunea este activă, toți utilizatorii noi sunt adăugați automat în lista Sender aleasă sau în grupul asociat rolului. Sunt incluși și cei care se înregistrează sau se autentifică prin module precum <em>Nextend Social Login</em>."
+
+#: templates/settings.php:371
+msgid "When disabled, no subscriber is created during registration or login, regardless of opt-in value."
+msgstr "Când opțiunea este dezactivată, nu se creează niciun abonat la înregistrare sau autentificare, indiferent de opțiunea de abonare."
+
+#: templates/settings.php:374
+msgid "Note: This only applies to users who register without adding items to their cart. Once a cart is created, Sender still adds the user with active transactional email status for automations like cart recovery and advance filters"
+msgstr "Notă: această setare se aplică numai utilizatorilor care se înregistrează fără să adauge produse în coș. După crearea unui coș, Sender adaugă utilizatorul cu starea activă pentru e-mailuri tranzacționale, inclusiv pentru recuperarea coșurilor și filtrele avansate."
+
+#: templates/settings.php:392
+msgid "Pre-check subscription box on checkout and registration"
+msgstr "Bifează implicit caseta de abonare la finalizarea comenzii și la înregistrare"
+
+#: templates/settings.php:394
+msgid "Requires \"Show subscription checkbox\" enabled."
+msgstr "Opțiunea „Arată caseta de abonare pe paginile de finalizare a comenzii și de înregistrare” trebuie să fie activată."
+
+#: templates/settings.php:402
+msgid "Subscription checkbox label text"
+msgstr "Textul etichetei pentru caseta de abonare"
+
+#: templates/settings.php:408
+msgid "e.g. Subscribe to our newsletter"
+msgstr "De exemplu: Abonează-te la buletinul nostru informativ"
+
+#: templates/settings.php:412
+msgid "This text appears next to the subscription checkbox on checkout and registration pages. You can customize it to better match your brand voice."
+msgstr "Textul apare lângă caseta de abonare la finalizarea comenzii și la înregistrare. Îl poți adapta stilului de comunicare al mărcii tale."
+
+#: templates/settings.php:423
+msgid "Save settings"
+msgstr "Salvează setările"
+
+#: templates/settings.php:428
+#: templates/settings.php:455
+msgid "Sync with Sender"
+msgstr "Sincronizează cu Sender"
+
+#: templates/settings.php:441
+msgid "Import all subscribers and orders from your WooCommerce store into your Sender account."
+msgstr "Importă toți abonații și toate comenzile din magazinul WooCommerce în contul tău Sender."
+
+#: templates/settings.php:447
+msgid "Sync status"
+msgstr "Starea sincronizării"
+
+#: templates/settings.php:449
+msgid "Status updates automatically, no refresh needed."
+msgstr "Starea se actualizează automat. Nu este necesar să reîncarci pagina."
+
+#: templates/settings.php:460
+msgid "Cancel sync"
+msgstr "Anulează sincronizarea"
+
+#: templates/settings.php:466
+msgid "See your store information"
+msgstr "Vezi informațiile magazinului"
+
+#: templates/settings.php:467
+msgid "Last successful sync:"
+msgstr "Ultima sincronizare reușită:"
+
+#: templates/settings.php:473
+msgid "Download the sync log to check progress or troubleshoot issues."
+msgstr "Descarcă jurnalul de sincronizare pentru a verifica progresul sau a investiga problemele."
+
+#: templates/settings.php:476
+msgid "Download Sync Log"
+msgstr "Descarcă jurnalul de sincronizare"
+
+#: templates/settings.php:480
+msgid "Cancellation stops remaining work. Data already sent to Sender is kept."
+msgstr "Anularea oprește operațiunile rămase. Datele deja trimise către Sender sunt păstrate."
+
+#: templates/settings.php:489
+msgid "Store update"
+msgstr "Actualizarea magazinului"
+
+#: templates/settings.php:491
+msgid "Keeps existing store data compatible with this plugin version."
+msgstr "Păstrează compatibilitatea datelor existente ale magazinului cu această versiune a modulului."
+
+#: templates/settings.php:501
+msgid "Resume update"
+msgstr "Reia actualizarea"
+
+#: templates/settings.php:510
+msgid "for documentation of WooCommerce plugin"
+msgstr "pentru documentația modulului WooCommerce"
+
+#: templates/settings.php:517
+msgid "Contacting Sender support? Download and attach this ZIP with your configuration details, latest sync log, and store update status."
+msgstr "Contactezi echipa de asistență Sender? Descarcă și atașează această arhivă ZIP. Conține configurația, ultimul jurnal de sincronizare și starea actualizării magazinului."
+
+#: templates/settings.php:522
+msgid "Download support file"
+msgstr "Descarcă fișierul pentru asistență"
+
+#: templates/settings.php:610
+msgid "This field cannot be empty."
+msgstr "Acest câmp nu poate fi gol."
+
+#: templates/settings.php:612
+msgid "Select an option"
+msgstr "Alege o opțiune"
+
+#: templates/widget_options.php:3
+msgid "Select form"
+msgstr "Alege un formular"
+
+#: templates/widget_options.php:6
+msgid "Select your form"
+msgstr "Alege formularul tău"
+
+#: uninstall.php:43
+msgid "Could not preserve Sender cart IDs. Please retry deleting the plugin."
+msgstr "Identificatorii coșurilor Sender nu au putut fi păstrați. Încearcă din nou să ștergi modulul."

@@ -52,6 +52,11 @@
     echo 'sender-single-column sender-d-flex';
 } ?>">
     <div class="sender-flex-column">
+        <?php if ((int) get_option('sender_schema_retry_after') > 0) : ?>
+            <div class="notice notice-warning" id="sender-database-setup-notice">
+                <p><?php echo esc_html(Sender_Templates_Loader::databaseSetupWarning()); ?></p>
+            </div>
+        <?php endif; ?>
         <?php if ($wooEnabled && $trackingEnabled && (Sender_Helper::isSyncRunning() || $syncFailed || $syncCancelMessage)) : ?>
             <div id="sender-sync-notice" class="notice <?php echo $syncFailed ? 'notice-error' : ($syncState['status'] === 'cancelled' ? 'notice-warning' : 'notice-info'); ?> is-dismissible">
                 <p>

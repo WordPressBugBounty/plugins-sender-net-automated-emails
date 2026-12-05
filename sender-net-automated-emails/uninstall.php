@@ -10,6 +10,10 @@ if (!class_exists('Sender_API')) {
 }
 
 $availableSettings = [
+    'sender_plugin_version',
+    'sender_schema_site_id',
+    'sender_schema_retry_after',
+    'sender_schema_manual_retry',
     'sender_api_key',
     'sender_resource_key',
     'sender_allow_tracking',

@@ -17,7 +17,7 @@ class Sender_Divi_Module extends ET_Builder_Module {
     public function get_fields() {
         $forms   = $this->get_forms_data();
         $options = [
-            0 => 'Select form'
+            0 => esc_html__( 'Select form', 'sender-net-automated-emails' )
         ];
 
         foreach ( $forms as $form ) {

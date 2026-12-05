@@ -261,6 +261,10 @@ class Sender_Helper
             if (!in_array($state['status'], ['queued', 'running'], true)) {
                 return false;
             }
+            if (($state['format'] ?? null) === 2 && class_exists('Sender_Shop_Export')) {
+                require_once __DIR__ . '/Sender_Shop_Sync_Support.php';
+                $state['action_before_cancel'] = Sender_Shop_Sync_Support::batchAction($state);
+            }
             if ($state['status'] === 'queued') {
                 // Clear before releasing the queued state, so a new sync's event
                 // cannot be removed by a late cancellation request.
@@ -402,8 +406,8 @@ class Sender_Helper
         global $wpdb;
         return (bool) $wpdb->get_var(
             $wpdb->prepare(
-                "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS 
-                 WHERE table_name = %s AND column_name = %s",
+                "SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
+                 WHERE table_schema = DATABASE() AND table_name = %s AND column_name = %s",
                 $table,
                 $column
             )

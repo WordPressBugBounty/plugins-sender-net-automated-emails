@@ -1,0 +1,551 @@
+# Copyright (C) 2026 Sender.net
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sender Net Automated Emails 2.12.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sender-net-automated-emails/\n"
+"POT-Creation-Date: 2026-12-04 16:13+0000\n"
+"PO-Revision-Date: 2026-12-04 22:50+0000\n"
+"Last-Translator: Sender\n"
+"Language-Team: Persian\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sender-net-automated-emails\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Plugin Name of the plugin
+#: sender.php:8
+msgid "Sender.net email marketing"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: sender.php:9
+#: sender.php:13
+msgid "https://sender.net"
+msgstr ""
+
+#. Description of the plugin
+#: sender.php:10
+msgid "If you're looking for a plugin that will turn your email & SMS marketing into a highly-profitable marketing channel — look no further, Sender's here to help. User-friendly and a super effective tool that will ease your marketing efforts instantly."
+msgstr ""
+
+#. Author of the plugin
+#: sender.php:12
+msgid "Sender"
+msgstr ""
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:14
+#: templates/forms-guide.php:50
+msgid "Sender.net Form"
+msgstr "فرم Sender.net"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:29
+msgid "Form"
+msgstr "فرم"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:33
+msgid "Select the embedded form to display in the page"
+msgstr "فرمی را که می‌خواهید در صفحه جاسازی شود انتخاب کنید."
+
+#: includes/Sender_API.php:113
+msgid "Could not connect to Sender. Please try again."
+msgstr "اتصال به Sender برقرار نشد. دوباره تلاش کنید."
+
+#: includes/Sender_API.php:120
+msgid "Incorrect API key."
+msgstr "کلید API نادرست است."
+
+#: includes/Sender_API.php:128
+#: includes/Sender_Automated_Emails.php:184
+msgid "Could not verify your Sender account. Please try again."
+msgstr "تأیید حساب Sender شما ممکن نشد. دوباره تلاش کنید."
+
+#: includes/Sender_WooCommerce.php:176
+msgid "Subscribed to newsletter"
+msgstr "عضو خبرنامه است"
+
+#: includes/Sender_WooCommerce.php:184
+msgid "You should ask your customers for permission before you subscribe them to your marketing emails."
+msgstr "پیش از افزودن مشتریان به فهرست ایمیل‌های بازاریابی، از آن‌ها اجازه بگیرید."
+
+#: templates/forms-guide.php:12
+#: templates/settings.php:176
+msgid "Forms"
+msgstr "فرم‌ها"
+
+#: templates/forms-guide.php:13
+msgid "Add an active embedded form from Sender to your WordPress site."
+msgstr "یک فرم جاسازی‌شده و فعال از Sender به سایت وردپرسی خود اضافه کنید."
+
+#: templates/forms-guide.php:16
+msgid "Manage forms in Sender"
+msgstr "مدیریت فرم‌ها در Sender"
+
+#: templates/forms-guide.php:20
+msgid "Add a form to WordPress"
+msgstr "افزودن فرم به وردپرس"
+
+#: templates/forms-guide.php:25
+msgid "Block editor"
+msgstr "ویرایشگر بلوک"
+
+#. translators: %s: Sender form block name.
+#: templates/forms-guide.php:28
+#, php-format
+msgid "Open a page or post, insert %s, and select your form."
+msgstr "یک برگه یا نوشته را باز کنید، %s را درج کنید و فرم خود را انتخاب کنید."
+
+#: templates/forms-guide.php:35
+msgid "WordPress widgets"
+msgstr "ابزارک‌های وردپرس"
+
+#. translators: %1$s: WordPress Widgets menu path. %2$s: Sender form widget name.
+#: templates/forms-guide.php:38
+#, php-format
+msgid "If your theme has widget areas, go to %1$s, add %2$s, and select your form."
+msgstr "اگر پوستهٔ شما بخش ابزارک دارد، به %1$s بروید، %2$s را اضافه کنید و فرم خود را انتخاب کنید."
+
+#: templates/forms-guide.php:39
+msgid "Appearance → Widgets"
+msgstr "نمایش ← ابزارک‌ها"
+
+#: templates/forms-guide.php:46
+msgid "Divi Builder"
+msgstr "دیوی بیلدر"
+
+#. translators: %s: Sender form module name.
+#: templates/forms-guide.php:49
+#, php-format
+msgid "Add the %s module and select your form in its settings."
+msgstr "ماژول %s را اضافه کنید و فرم خود را در تنظیمات آن انتخاب کنید."
+
+#: templates/forms-guide.php:58
+msgid "Form missing?"
+msgstr "فرم را پیدا نمی‌کنید؟"
+
+#: templates/forms-guide.php:59
+msgid "Check that it’s an active embedded form in Sender. Then reopen your editor."
+msgstr "در Sender بررسی کنید که فرم از نوع جاسازی‌شده و فعال باشد. سپس ویرایشگر را دوباره باز کنید."
+
+#: templates/Sender_Templates_Loader.php:242
+msgid "Unable to create the support file. Please try again."
+msgstr "فایل پشتیبانی ایجاد نشد. دوباره تلاش کنید."
+
+#: templates/settings.php:13
+msgid "A one-time store update is running in the background."
+msgstr "به‌روزرسانی یک‌بارهٔ فروشگاه در پس‌زمینه در حال اجراست."
+
+#: templates/settings.php:14
+msgid "The store update has not finished. You can resume it below."
+msgstr "به‌روزرسانی فروشگاه به پایان نرسیده است. می‌توانید آن را از همین‌جا ادامه دهید."
+
+#: templates/settings.php:15
+msgid "Cart link check completed."
+msgstr "بررسی پیوندهای سبد خرید به پایان رسید."
+
+#: templates/settings.php:16
+msgid "No saved cart updates needed."
+msgstr "سبدهای خرید ذخیره‌شده نیازی به به‌روزرسانی ندارند."
+
+#: templates/settings.php:17
+msgid "Connect your store to continue this update."
+msgstr "برای ادامهٔ این به‌روزرسانی، فروشگاه خود را متصل کنید."
+
+#: templates/settings.php:18
+msgid "Could not resume the update. Please try again."
+msgstr "ادامهٔ به‌روزرسانی ممکن نشد. دوباره تلاش کنید."
+
+#: templates/settings.php:19
+#, php-format
+msgid "Cart updates sent: %s"
+msgstr "تعداد به‌روزرسانی‌های ارسال‌شده برای سبدهای خرید: %s"
+
+#: templates/settings.php:23
+#: templates/settings.php:34
+msgid "Cancelling sync. Waiting for the worker to stop before another sync can start."
+msgstr "در حال لغو همگام‌سازی. همگام‌سازی بعدی پس از توقف فرایند جاری می‌تواند آغاز شود."
+
+#: templates/settings.php:24
+#: templates/settings.php:35
+msgid "Sync cancelled. Data already sent to Sender has been kept."
+msgstr "همگام‌سازی لغو شد. داده‌هایی که پیش‌تر به Sender ارسال شده‌اند حفظ شدند."
+
+#: templates/settings.php:26
+msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
+msgstr "ردیابی غیرفعال است. برای همگام‌سازی مشتریان و سفارش‌ها، ردیابی را در تنظیمات فعال کنید."
+
+#: templates/settings.php:27
+msgid "Sync is queued and waiting to start."
+msgstr "همگام‌سازی در صف است و هنوز آغاز نشده است."
+
+#: templates/settings.php:28
+msgid "Preparing your shop data for sync."
+msgstr "در حال آماده‌سازی داده‌های فروشگاه برای همگام‌سازی."
+
+#: templates/settings.php:29
+msgid "Syncing customers with Sender."
+msgstr "در حال همگام‌سازی مشتریان با Sender."
+
+#: templates/settings.php:30
+msgid "Syncing orders with Sender."
+msgstr "در حال همگام‌سازی سفارش‌ها با Sender."
+
+#: templates/settings.php:31
+msgid "Sync stopped before completion. Check the sync log and try again."
+msgstr "همگام‌سازی پیش از پایان متوقف شد. گزارش همگام‌سازی را بررسی کنید و دوباره تلاش کنید."
+
+#: templates/settings.php:32
+#: templates/settings.php:44
+msgid "Sync completed successfully."
+msgstr "همگام‌سازی با موفقیت به پایان رسید."
+
+#: templates/settings.php:33
+msgid "Sync completion could not be confirmed."
+msgstr "پایان همگام‌سازی تأیید نشد."
+
+#: templates/settings.php:36
+msgid "Could not request cancellation. Please try again."
+msgstr "ارسال درخواست لغو ممکن نشد. دوباره تلاش کنید."
+
+#: templates/settings.php:39
+msgid "Sync is queued."
+msgstr "همگام‌سازی در صف است."
+
+#: templates/settings.php:40
+msgid "Sync is in progress."
+msgstr "همگام‌سازی در حال اجراست."
+
+#: templates/settings.php:41
+msgid "Sync is being cancelled."
+msgstr "همگام‌سازی در حال لغو است."
+
+#: templates/settings.php:42
+msgid "Sync was cancelled."
+msgstr "همگام‌سازی لغو شد."
+
+#: templates/settings.php:43
+#: templates/settings.php:45
+msgid "Sync needs attention."
+msgstr "همگام‌سازی نیاز به بررسی دارد."
+
+#: templates/Sender_Templates_Loader.php:341
+msgid "Automatic database setup retries have paused. After fixing the database issue, reopen Sender settings after five minutes to retry."
+msgstr "تلاش‌های خودکار برای راه‌اندازی پایگاه داده متوقف شده‌اند. پس از رفع مشکل پایگاه داده، پنج دقیقه صبر کنید و تنظیمات Sender را دوباره باز کنید تا راه‌اندازی دوباره انجام شود."
+
+#: templates/Sender_Templates_Loader.php:338
+msgid "Existing carts reference missing owners. Restore the Sender users table from a matching backup of this site."
+msgstr "سبدهای خرید موجود به کاربرانی اشاره می‌کنند که اطلاعاتشان موجود نیست. جدول کاربران Sender را از نسخهٔ پشتیبان متناظر این سایت بازیابی کنید."
+
+#: templates/Sender_Templates_Loader.php:340
+msgid "Sender could not finish setting up its database tables. It will retry automatically. If this message persists, contact your hosting provider or Sender support."
+msgstr "Sender نتوانست راه‌اندازی جدول‌های پایگاه داده را به پایان برساند. تلاش بعدی به‌صورت خودکار انجام می‌شود. اگر همچنان این پیام را می‌بینید، با شرکت میزبانی یا پشتیبانی Sender تماس بگیرید."
+
+#: templates/settings.php:64
+msgid "View sync status"
+msgstr "مشاهدهٔ وضعیت همگام‌سازی"
+
+#: templates/settings.php:75
+#: templates/settings.php:110
+msgid "Sender logo"
+msgstr "نشان Sender"
+
+#: templates/settings.php:82
+msgid "Enter your API key"
+msgstr "کلید API خود را وارد کنید"
+
+#: templates/settings.php:86
+msgid "Paste your API key here"
+msgstr "کلید API خود را اینجا جای‌گذاری کنید"
+
+#: templates/settings.php:90
+msgid "Begin"
+msgstr "شروع"
+
+#: templates/settings.php:95
+#: templates/settings.php:508
+msgid "Click here"
+msgstr "اینجا کلیک کنید"
+
+#: templates/settings.php:97
+msgid "if you are not sure where to find it"
+msgstr "اگر نمی‌دانید کلید را از کجا پیدا کنید"
+
+#: templates/settings.php:122
+msgid "Connected account"
+msgstr "حساب متصل"
+
+#: templates/settings.php:132
+msgid "Change user"
+msgstr "تغییر کاربر"
+
+#: templates/settings.php:137
+msgid "Confirm Delete"
+msgstr "تأیید حذف"
+
+#: templates/settings.php:142
+msgid "This will disconnect the store from your Sender account."
+msgstr "با این کار اتصال فروشگاه به حساب Sender شما قطع می‌شود."
+
+#: templates/settings.php:151
+msgid "Delete subscribers associated with this store"
+msgstr "حذف مشترکان مرتبط با این فروشگاه"
+
+#: templates/settings.php:156
+msgid "No"
+msgstr "خیر"
+
+#: templates/settings.php:161
+msgid "Yes"
+msgstr "بله"
+
+#: templates/settings.php:173
+msgid "Sender settings"
+msgstr "تنظیمات Sender"
+
+#: templates/settings.php:174
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: templates/settings.php:175
+msgid "Sync"
+msgstr "همگام‌سازی"
+
+#: templates/settings.php:177
+#: templates/settings.php:514
+msgid "Support"
+msgstr "پشتیبانی"
+
+#: templates/settings.php:181
+msgid "Store settings"
+msgstr "تنظیمات فروشگاه"
+
+#: templates/settings.php:184
+msgid "Tracking and groups"
+msgstr "ردیابی و گروه‌ها"
+
+#: templates/settings.php:199
+msgid "Enable tracking"
+msgstr "فعال‌سازی ردیابی"
+
+#: templates/settings.php:205
+#: templates/settings.php:272
+#: templates/settings.php:368
+msgid "Tip:"
+msgstr "نکته:"
+
+#: templates/settings.php:206
+msgid "Enabling tracking allows the plugin to monitor customer activity such as cart behavior and checkout progress."
+msgstr "با فعال کردن ردیابی، افزونه می‌تواند فعالیت مشتریان، از جمله تغییرات سبد خرید و مراحل تسویه‌حساب را دنبال کند."
+
+#: templates/settings.php:208
+msgid "When enabled, new carts and subscriber profiles will be automatically created and updated in real time."
+msgstr "وقتی ردیابی فعال است، سبدهای خرید و نمایه‌های مشترکان به‌محض ایجاد یا تغییر، به‌صورت خودکار ثبت و به‌روز می‌شوند."
+
+#: templates/settings.php:216
+msgid "Save Customers who made a purchase to:"
+msgstr "فهرست مقصد برای مشتریانی که خرید کرده‌اند:"
+
+#: templates/settings.php:225
+#: templates/settings.php:246
+#: templates/settings.php:611
+msgid "Select a list"
+msgstr "انتخاب فهرست"
+
+#: templates/settings.php:238
+msgid "Save New registrations to:"
+msgstr "فهرست مقصد برای کاربران تازه‌ثبت‌نام‌شده:"
+
+#: templates/settings.php:266
+msgid "Assign registration group by user role"
+msgstr "تعیین گروه هنگام ثبت‌نام بر اساس نقش کاربر"
+
+#: templates/settings.php:273
+msgid "WordPress includes built-in roles like <em>Administrator</em>, <em>Editor</em>, and <em>Subscriber</em>."
+msgstr "وردپرس نقش‌های پیش‌فرضی مانند <em>مدیر کل</em>، <em>ویرایشگر</em> و <em>مشترک</em> دارد."
+
+#: templates/settings.php:274
+msgid "WooCommerce adds roles such as <em>Customer</em> and <em>Shop Manager</em>."
+msgstr "ووکامرس نقش‌هایی مانند <em>مشتری</em> و <em>مدیر فروشگاه</em> را اضافه می‌کند."
+
+#: templates/settings.php:276
+msgid "When this option is enabled, new users will automatically be assigned to a Sender group based on their role."
+msgstr "با فعال بودن این گزینه، کاربران جدید بر اساس نقش خود به‌طور خودکار به یک گروه در Sender افزوده می‌شوند."
+
+#: templates/settings.php:279
+msgid "These role-to-group mappings will also be used when exporting your store data to the Sender application."
+msgstr "این ارتباط میان نقش‌ها و گروه‌ها هنگام ارسال داده‌های فروشگاه به Sender نیز به کار می‌رود."
+
+#: templates/settings.php:282
+msgid "Note: Enabling role-based group mapping will disable the \"Save New registrations to\" option, since both options cannot be active at the same time."
+msgstr "نکته: با فعال کردن گروه‌بندی بر اساس نقش، گزینهٔ «فهرست مقصد برای کاربران تازه‌ثبت‌نام‌شده» غیرفعال می‌شود، زیرا این دو گزینه نمی‌توانند هم‌زمان فعال باشند."
+
+#: templates/settings.php:290
+msgid "User Role"
+msgstr "نقش کاربر"
+
+#: templates/settings.php:291
+msgid "Sender Group"
+msgstr "گروه Sender"
+
+#: templates/settings.php:305
+#: templates/settings.php:613
+msgid "Select role"
+msgstr "انتخاب نقش"
+
+#: templates/settings.php:314
+#: templates/settings.php:614
+msgid "Select group"
+msgstr "انتخاب گروه"
+
+#: templates/settings.php:323
+#: templates/settings.php:615
+msgid "Remove"
+msgstr "حذف"
+
+#: templates/settings.php:331
+msgid "No role mappings."
+msgstr "هیچ نقش و گروهی به هم مرتبط نشده‌اند."
+
+#: templates/settings.php:336
+msgid "Add Role Mapping"
+msgstr "افزودن ارتباط بین نقش و گروه"
+
+#: templates/settings.php:339
+msgid "To add role mappings, enable “Assign registration group by user role” above."
+msgstr "برای مرتبط کردن نقش‌ها با گروه‌ها، گزینهٔ «تعیین گروه هنگام ثبت‌نام بر اساس نقش کاربر» را در بالا فعال کنید."
+
+#: templates/settings.php:346
+msgid "Newsletter preferences"
+msgstr "تنظیمات خبرنامه"
+
+#: templates/settings.php:347
+msgid "Enable tracking must be active"
+msgstr "ردیابی باید فعال باشد"
+
+#: templates/settings.php:362
+msgid "Show subscription checkbox on checkout and registration pages"
+msgstr "نمایش گزینهٔ عضویت در خبرنامه در صفحه‌های تسویه‌حساب و ثبت‌نام"
+
+#: templates/settings.php:369
+msgid "When enabled, all new users — including those signing up or logging in via third-party plugins like <em>Nextend Social Login</em> — are automatically added to your selected Sender list or role-based group."
+msgstr "با فعال بودن این گزینه، همهٔ کاربران جدید به‌طور خودکار به فهرست انتخابی در Sender یا گروه مربوط به نقش خود اضافه می‌شوند. این شامل کاربرانی هم می‌شود که با افزونه‌هایی مانند <em>Nextend Social Login</em> ثبت‌نام می‌کنند یا وارد می‌شوند."
+
+#: templates/settings.php:371
+msgid "When disabled, no subscriber is created during registration or login, regardless of opt-in value."
+msgstr "با غیرفعال بودن این گزینه، هنگام ثبت‌نام یا ورود، صرف‌نظر از انتخاب کاربر برای عضویت، هیچ مشترکی ایجاد نمی‌شود."
+
+#: templates/settings.php:374
+msgid "Note: This only applies to users who register without adding items to their cart. Once a cart is created, Sender still adds the user with active transactional email status for automations like cart recovery and advance filters"
+msgstr "نکته: این تنظیم فقط برای کاربرانی است که بدون افزودن کالا به سبد خرید ثبت‌نام می‌کنند. پس از ایجاد سبد خرید، Sender کاربر را با وضعیت فعال برای ایمیل‌های تراکنشی اضافه می‌کند تا در فرایندهایی مانند بازیابی سبد خرید و فیلترهای پیشرفته به کار رود."
+
+#: templates/settings.php:392
+msgid "Pre-check subscription box on checkout and registration"
+msgstr "انتخاب پیش‌فرض گزینهٔ عضویت هنگام تسویه‌حساب و ثبت‌نام"
+
+#: templates/settings.php:394
+msgid "Requires \"Show subscription checkbox\" enabled."
+msgstr "گزینهٔ «نمایش گزینهٔ عضویت در خبرنامه در صفحه‌های تسویه‌حساب و ثبت‌نام» باید فعال باشد."
+
+#: templates/settings.php:402
+msgid "Subscription checkbox label text"
+msgstr "متن کنار گزینهٔ عضویت"
+
+#: templates/settings.php:408
+msgid "e.g. Subscribe to our newsletter"
+msgstr "برای نمونه: عضو خبرنامهٔ ما شوید"
+
+#: templates/settings.php:412
+msgid "This text appears next to the subscription checkbox on checkout and registration pages. You can customize it to better match your brand voice."
+msgstr "این متن هنگام تسویه‌حساب و ثبت‌نام در کنار گزینهٔ عضویت نمایش داده می‌شود. می‌توانید آن را با لحن برند خود هماهنگ کنید."
+
+#: templates/settings.php:423
+msgid "Save settings"
+msgstr "ذخیرهٔ تنظیمات"
+
+#: templates/settings.php:428
+#: templates/settings.php:455
+msgid "Sync with Sender"
+msgstr "همگام‌سازی با Sender"
+
+#: templates/settings.php:441
+msgid "Import all subscribers and orders from your WooCommerce store into your Sender account."
+msgstr "همهٔ مشترکان و سفارش‌ها را از فروشگاه ووکامرس خود به حساب Sender وارد کنید."
+
+#: templates/settings.php:447
+msgid "Sync status"
+msgstr "وضعیت همگام‌سازی"
+
+#: templates/settings.php:449
+msgid "Status updates automatically, no refresh needed."
+msgstr "وضعیت به‌طور خودکار به‌روز می‌شود و نیازی به بارگذاری دوبارهٔ صفحه نیست."
+
+#: templates/settings.php:460
+msgid "Cancel sync"
+msgstr "لغو همگام‌سازی"
+
+#: templates/settings.php:466
+msgid "See your store information"
+msgstr "مشاهدهٔ اطلاعات فروشگاه"
+
+#: templates/settings.php:467
+msgid "Last successful sync:"
+msgstr "آخرین همگام‌سازی موفق:"
+
+#: templates/settings.php:473
+msgid "Download the sync log to check progress or troubleshoot issues."
+msgstr "برای بررسی پیشرفت کار یا عیب‌یابی، گزارش همگام‌سازی را دانلود کنید."
+
+#: templates/settings.php:476
+msgid "Download Sync Log"
+msgstr "دانلود گزارش همگام‌سازی"
+
+#: templates/settings.php:480
+msgid "Cancellation stops remaining work. Data already sent to Sender is kept."
+msgstr "با لغو همگام‌سازی، کارهای باقی‌مانده متوقف می‌شوند. داده‌های ارسال‌شده به Sender حفظ می‌شوند."
+
+#: templates/settings.php:489
+msgid "Store update"
+msgstr "به‌روزرسانی فروشگاه"
+
+#: templates/settings.php:491
+msgid "Keeps existing store data compatible with this plugin version."
+msgstr "سازگاری داده‌های موجود فروشگاه را با این نسخهٔ افزونه حفظ می‌کند."
+
+#: templates/settings.php:501
+msgid "Resume update"
+msgstr "ادامهٔ به‌روزرسانی"
+
+#: templates/settings.php:510
+msgid "for documentation of WooCommerce plugin"
+msgstr "برای مشاهدهٔ راهنمای افزونهٔ ووکامرس"
+
+#: templates/settings.php:517
+msgid "Contacting Sender support? Download and attach this ZIP with your configuration details, latest sync log, and store update status."
+msgstr "با پشتیبانی Sender تماس می‌گیرید؟ این فایل ZIP را دانلود و به درخواست خود پیوست کنید. این فایل شامل تنظیمات، آخرین گزارش همگام‌سازی و وضعیت به‌روزرسانی فروشگاه است."
+
+#: templates/settings.php:522
+msgid "Download support file"
+msgstr "دانلود فایل پشتیبانی"
+
+#: templates/settings.php:610
+msgid "This field cannot be empty."
+msgstr "این فیلد نمی‌تواند خالی باشد."
+
+#: templates/settings.php:612
+msgid "Select an option"
+msgstr "یک گزینه انتخاب کنید"
+
+#: templates/widget_options.php:3
+msgid "Select form"
+msgstr "انتخاب فرم"
+
+#: templates/widget_options.php:6
+msgid "Select your form"
+msgstr "فرم خود را انتخاب کنید"
+
+#: uninstall.php:43
+msgid "Could not preserve Sender cart IDs. Please retry deleting the plugin."
+msgstr "شناسه‌های سبد خرید Sender حفظ نشدند. برای حذف افزونه دوباره تلاش کنید."

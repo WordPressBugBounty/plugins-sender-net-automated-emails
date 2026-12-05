@@ -78,9 +78,9 @@
             return (
                 el('div', {},
                     el(components.SelectControl, {
-                        label: i18n.__('Select Form'),
+                        label: window.senderFormsBlockData.selectForm,
                         options: [
-                            {label: i18n.__('Select your form'), value: ''},
+                            {label: window.senderFormsBlockData.selectYourForm, value: ''},
                             ...formsData.map(form => ({label: form.title, value: form.embed_hash}))
                         ],
                         value: attributes.form,

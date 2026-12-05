@@ -1,0 +1,536 @@
+# Copyright (C) 2026 Sender
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sender.net email marketing 2.12.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sender-net-automated-emails/\n"
+"POT-Creation-Date: 2026-12-04 16:13+0000\n"
+"PO-Revision-Date: 2026-12-04 16:30+0000\n"
+"Last-Translator: Sender\n"
+"Language-Team: Lithuanian\n"
+"Language: lt_LT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sender-net-automated-emails\n"
+"X-Generator: WP-CLI 3.0.1\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && (n % 100 < 11 || n % 100 > 19)) ? 0 : ((n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 11 || n % 100 > 19)) ? 1 : 2);\n"
+
+#. Plugin Name of the plugin
+#: sender.php:8
+msgid "Sender.net email marketing"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: sender.php:9 sender.php:13
+msgid "https://sender.net"
+msgstr ""
+
+#. Description of the plugin
+#: sender.php:10
+msgid "If you're looking for a plugin that will turn your email & SMS marketing into a highly-profitable marketing channel — look no further, Sender's here to help. User-friendly and a super effective tool that will ease your marketing efforts instantly."
+msgstr ""
+
+#. Author of the plugin
+#: sender.php:12
+msgid "Sender"
+msgstr ""
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:14
+#: templates/forms-guide.php:50
+msgid "Sender.net Form"
+msgstr "„Sender.net“ forma"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:29
+msgid "Form"
+msgstr "Forma"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:33
+msgid "Select the embedded form to display in the page"
+msgstr "Pasirinkite įterptąją formą, kurią norite rodyti puslapyje."
+
+#: includes/Sender_API.php:113
+msgid "Could not connect to Sender. Please try again."
+msgstr "Nepavyko prisijungti prie „Sender“. Bandykite dar kartą."
+
+#: includes/Sender_API.php:120
+msgid "Incorrect API key."
+msgstr "Neteisingas API raktas."
+
+#: includes/Sender_API.php:128 includes/Sender_Automated_Emails.php:184
+msgid "Could not verify your Sender account. Please try again."
+msgstr "Nepavyko patvirtinti jūsų „Sender“ paskyros. Bandykite dar kartą."
+
+#: includes/Sender_WooCommerce.php:176
+msgid "Subscribed to newsletter"
+msgstr "Prenumeruoja naujienlaiškį"
+
+#: includes/Sender_WooCommerce.php:184
+msgid "You should ask your customers for permission before you subscribe them to your marketing emails."
+msgstr "Prieš įtraukdami klientus į rinkodaros laiškų gavėjų sąrašą, paprašykite jų sutikimo."
+
+#: templates/forms-guide.php:12 templates/settings.php:176
+msgid "Forms"
+msgstr "Formos"
+
+#: templates/forms-guide.php:13
+msgid "Add an active embedded form from Sender to your WordPress site."
+msgstr "Į savo „WordPress“ svetainę įtraukite aktyvią įterpiamąją „Sender“ formą."
+
+#: templates/forms-guide.php:16
+msgid "Manage forms in Sender"
+msgstr "Tvarkyti formas „Sender“ paskyroje"
+
+#: templates/forms-guide.php:20
+msgid "Add a form to WordPress"
+msgstr "Formos įtraukimas į „WordPress“"
+
+#: templates/forms-guide.php:25
+msgid "Block editor"
+msgstr "Blokų redaktorius"
+
+#. translators: %s: Sender form block name.
+#: templates/forms-guide.php:28
+#, php-format
+msgid "Open a page or post, insert %s, and select your form."
+msgstr "Atidarykite puslapį arba įrašą, įterpkite bloką %s ir pasirinkite formą."
+
+#: templates/forms-guide.php:35
+msgid "WordPress widgets"
+msgstr "„WordPress“ valdikliai"
+
+#. translators: %1$s: WordPress Widgets menu path. %2$s: Sender form widget name.
+#: templates/forms-guide.php:38
+#, php-format
+msgid "If your theme has widget areas, go to %1$s, add %2$s, and select your form."
+msgstr "Jei jūsų temoje yra valdiklių sričių, atverkite %1$s, pridėkite %2$s ir pasirinkite formą."
+
+#: templates/forms-guide.php:39
+msgid "Appearance → Widgets"
+msgstr "Išvaizda → Valdikliai"
+
+#: templates/forms-guide.php:46
+msgid "Divi Builder"
+msgstr "Divi Builder"
+
+#. translators: %s: Sender form module name.
+#: templates/forms-guide.php:49
+#, php-format
+msgid "Add the %s module and select your form in its settings."
+msgstr "Pridėkite modulį %s ir jo nustatymuose pasirinkite formą."
+
+#: templates/forms-guide.php:58
+msgid "Form missing?"
+msgstr "Nerandate formos?"
+
+#: templates/forms-guide.php:59
+msgid "Check that it’s an active embedded form in Sender. Then reopen your editor."
+msgstr "Patikrinkite, ar įterpiamoji forma aktyvi jūsų „Sender“ paskyroje. Tada iš naujo atidarykite redaktorių."
+
+#: templates/Sender_Templates_Loader.php:242
+msgid "Unable to create the support file. Please try again."
+msgstr "Nepavyko sukurti techninės pagalbos failo. Bandykite dar kartą."
+
+#: templates/settings.php:13
+msgid "A one-time store update is running in the background."
+msgstr "Fone vykdomas vienkartinis parduotuvės atnaujinimas."
+
+#: templates/settings.php:14
+msgid "The store update has not finished. You can resume it below."
+msgstr "Parduotuvės atnaujinimas nebaigtas. Galite jį pratęsti žemiau."
+
+#: templates/settings.php:15
+msgid "Cart link check completed."
+msgstr "Krepšelių nuorodų patikra baigta."
+
+#: templates/settings.php:16
+msgid "No saved cart updates needed."
+msgstr "Išsaugotų krepšelių atnaujinti nereikia."
+
+#: templates/settings.php:17
+msgid "Connect your store to continue this update."
+msgstr "Norėdami tęsti atnaujinimą, prijunkite parduotuvę."
+
+#: templates/settings.php:18
+msgid "Could not resume the update. Please try again."
+msgstr "Nepavyko pratęsti atnaujinimo. Bandykite dar kartą."
+
+#: templates/settings.php:19
+#, php-format
+msgid "Cart updates sent: %s"
+msgstr "Išsiųsta krepšelių atnaujinimų: %s"
+
+#: templates/settings.php:23 templates/settings.php:34
+msgid "Cancelling sync. Waiting for the worker to stop before another sync can start."
+msgstr "Sinchronizavimas atšaukiamas. Prieš pradėdami naują sinchronizavimą palaukite, kol sustos dabartinis procesas."
+
+#: templates/settings.php:24 templates/settings.php:35
+msgid "Sync cancelled. Data already sent to Sender has been kept."
+msgstr "Sinchronizavimas atšauktas. Į „Sender“ jau išsiųsti duomenys išsaugoti."
+
+#: templates/settings.php:26
+msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
+msgstr "Stebėjimas išjungtas. Norėdami sinchronizuoti klientus ir užsakymus, nustatymuose įjunkite stebėjimą."
+
+#: templates/settings.php:27
+msgid "Sync is queued and waiting to start."
+msgstr "Sinchronizavimas įtrauktas į eilę ir laukia pradžios."
+
+#: templates/settings.php:28
+msgid "Preparing your shop data for sync."
+msgstr "Parduotuvės duomenys ruošiami sinchronizuoti."
+
+#: templates/settings.php:29
+msgid "Syncing customers with Sender."
+msgstr "Klientų duomenys sinchronizuojami su „Sender“."
+
+#: templates/settings.php:30
+msgid "Syncing orders with Sender."
+msgstr "Užsakymai sinchronizuojami su „Sender“."
+
+#: templates/settings.php:31
+msgid "Sync stopped before completion. Check the sync log and try again."
+msgstr "Sinchronizavimas nutrūko. Patikrinkite sinchronizavimo žurnalą ir bandykite dar kartą."
+
+#: templates/settings.php:32 templates/settings.php:44
+msgid "Sync completed successfully."
+msgstr "Sinchronizavimas sėkmingai baigtas."
+
+#: templates/settings.php:33
+msgid "Sync completion could not be confirmed."
+msgstr "Nepavyko patvirtinti, kad sinchronizavimas baigtas."
+
+#: templates/settings.php:36
+msgid "Could not request cancellation. Please try again."
+msgstr "Nepavyko pateikti prašymo atšaukti sinchronizavimą. Bandykite dar kartą."
+
+#: templates/settings.php:39
+msgid "Sync is queued."
+msgstr "Sinchronizavimas laukia eilėje."
+
+#: templates/settings.php:40
+msgid "Sync is in progress."
+msgstr "Vyksta sinchronizavimas."
+
+#: templates/settings.php:41
+msgid "Sync is being cancelled."
+msgstr "Sinchronizavimas atšaukiamas."
+
+#: templates/settings.php:42
+msgid "Sync was cancelled."
+msgstr "Sinchronizavimas atšauktas."
+
+#: templates/settings.php:43 templates/settings.php:45
+msgid "Sync needs attention."
+msgstr "Patikrinkite sinchronizavimo būseną."
+
+#: templates/Sender_Templates_Loader.php:341
+msgid "Automatic database setup retries have paused. After fixing the database issue, reopen Sender settings after five minutes to retry."
+msgstr "Automatiniai bandymai paruošti duomenų bazę pristabdyti. Pašalinę duomenų bazės problemą, po penkių minučių vėl atidarykite „Sender“ nustatymus ir sistema pabandys dar kartą."
+
+#: templates/Sender_Templates_Loader.php:338
+msgid "Existing carts reference missing owners. Restore the Sender users table from a matching backup of this site."
+msgstr "Esami krepšeliai susieti su naudotojais, kurių įrašų trūksta. Atkurkite „Sender“ naudotojų lentelę iš atitinkamos šios svetainės atsarginės kopijos."
+
+#: templates/Sender_Templates_Loader.php:340
+msgid "Sender could not finish setting up its database tables. It will retry automatically. If this message persists, contact your hosting provider or Sender support."
+msgstr "„Sender“ nepavyko baigti konfigūruoti duomenų bazės lentelių. Bandymas bus automatiškai pakartotas. Jei šis pranešimas vis dar rodomas, kreipkitės į savo svetainės prieglobos paslaugų teikėją arba į „Sender“ pagalbos komandą."
+
+#: templates/settings.php:64
+msgid "View sync status"
+msgstr "Peržiūrėti sinchronizavimo būseną"
+
+#: templates/settings.php:75 templates/settings.php:110
+msgid "Sender logo"
+msgstr "„Sender“ logotipas"
+
+#: templates/settings.php:82
+msgid "Enter your API key"
+msgstr "Įveskite API raktą"
+
+#: templates/settings.php:86
+msgid "Paste your API key here"
+msgstr "Čia įklijuokite API raktą"
+
+#: templates/settings.php:90
+msgid "Begin"
+msgstr "Pradėti"
+
+#: templates/settings.php:95 templates/settings.php:508
+msgid "Click here"
+msgstr "Spustelėkite čia"
+
+#: templates/settings.php:97
+msgid "if you are not sure where to find it"
+msgstr "jei nežinote, kur jį rasti"
+
+#: templates/settings.php:122
+msgid "Connected account"
+msgstr "Prijungta paskyra"
+
+#: templates/settings.php:132
+msgid "Change user"
+msgstr "Keisti naudotoją"
+
+#: templates/settings.php:137
+msgid "Confirm Delete"
+msgstr "Patvirtinti pašalinimą"
+
+#: templates/settings.php:142
+msgid "This will disconnect the store from your Sender account."
+msgstr "Parduotuvė bus atjungta nuo jūsų „Sender“ paskyros."
+
+#: templates/settings.php:151
+msgid "Delete subscribers associated with this store"
+msgstr "Pašalinti su šia parduotuve susietus prenumeratorius"
+
+#: templates/settings.php:156
+msgid "No"
+msgstr "Ne"
+
+#: templates/settings.php:161
+msgid "Yes"
+msgstr "Taip"
+
+#: templates/settings.php:173
+msgid "Sender settings"
+msgstr "„Sender“ nustatymai"
+
+#: templates/settings.php:174
+msgid "Settings"
+msgstr "Nustatymai"
+
+#: templates/settings.php:175
+msgid "Sync"
+msgstr "Sinchronizavimas"
+
+#: templates/settings.php:177 templates/settings.php:514
+msgid "Support"
+msgstr "Pagalba"
+
+#: templates/settings.php:181
+msgid "Store settings"
+msgstr "Parduotuvės nustatymai"
+
+#: templates/settings.php:184
+msgid "Tracking and groups"
+msgstr "Stebėjimas ir grupės"
+
+#: templates/settings.php:199
+msgid "Enable tracking"
+msgstr "Įjungti stebėjimą"
+
+#: templates/settings.php:205 templates/settings.php:272
+#: templates/settings.php:368
+msgid "Tip:"
+msgstr "Patarimas:"
+
+#: templates/settings.php:206
+msgid "Enabling tracking allows the plugin to monitor customer activity such as cart behavior and checkout progress."
+msgstr "Įjungus stebėjimą, įskiepis gali stebėti klientų veiklą, pavyzdžiui, kaip jie naudojasi krepšeliu ir atlieka užsakymą."
+
+#: templates/settings.php:208
+msgid "When enabled, new carts and subscriber profiles will be automatically created and updated in real time."
+msgstr "Įjungus šią parinktį, nauji krepšeliai ir prenumeratorių profiliai automatiškai kuriami ir atnaujinami realiuoju laiku."
+
+#: templates/settings.php:216
+msgid "Save Customers who made a purchase to:"
+msgstr "Pirkėjus, pateikusius užsakymą, įrašyti į sąrašą:"
+
+#: templates/settings.php:225 templates/settings.php:246
+#: templates/settings.php:611
+msgid "Select a list"
+msgstr "Pasirinkite sąrašą"
+
+#: templates/settings.php:238
+msgid "Save New registrations to:"
+msgstr "Naujai užsiregistravusius naudotojus įrašyti į sąrašą:"
+
+#: templates/settings.php:266
+msgid "Assign registration group by user role"
+msgstr "Priskirti registracijos grupę pagal naudotojo vaidmenį"
+
+#: templates/settings.php:273
+msgid "WordPress includes built-in roles like <em>Administrator</em>, <em>Editor</em>, and <em>Subscriber</em>."
+msgstr "„WordPress“ turi numatytuosius vaidmenis, tokius kaip <em>administratorius</em>, <em>redaktorius</em> ir <em>prenumeratorius</em>."
+
+#: templates/settings.php:274
+msgid "WooCommerce adds roles such as <em>Customer</em> and <em>Shop Manager</em>."
+msgstr "„WooCommerce“ prideda tokius vaidmenis kaip <em>Pirkėjas</em> ir <em>parduotuvės valdytojas</em>."
+
+#: templates/settings.php:276
+msgid "When this option is enabled, new users will automatically be assigned to a Sender group based on their role."
+msgstr "Įjungus šią parinktį, nauji naudotojai automatiškai priskiriami „Sender“ grupei pagal savo vaidmenį."
+
+#: templates/settings.php:279
+msgid "These role-to-group mappings will also be used when exporting your store data to the Sender application."
+msgstr "Šios vaidmenų ir grupių sąsajos taip pat bus naudojamos eksportuojant parduotuvės duomenis į „Sender“."
+
+#: templates/settings.php:282
+msgid "Note: Enabling role-based group mapping will disable the \"Save New registrations to\" option, since both options cannot be active at the same time."
+msgstr "Pastaba: įjungus grupių priskyrimą pagal vaidmenį, parinktis „Naujai užsiregistravusius naudotojus įrašyti į sąrašą“ išjungiama. Šių parinkčių kartu naudoti negalima."
+
+#: templates/settings.php:290
+msgid "User Role"
+msgstr "Naudotojo vaidmuo"
+
+#: templates/settings.php:291
+msgid "Sender Group"
+msgstr "„Sender“ grupė"
+
+#: templates/settings.php:305 templates/settings.php:613
+msgid "Select role"
+msgstr "Pasirinkite vaidmenį"
+
+#: templates/settings.php:314 templates/settings.php:614
+msgid "Select group"
+msgstr "Pasirinkite grupę"
+
+#: templates/settings.php:323 templates/settings.php:615
+msgid "Remove"
+msgstr "Pašalinti"
+
+#: templates/settings.php:331
+msgid "No role mappings."
+msgstr "Vaidmenys dar nesusieti su grupėmis."
+
+#: templates/settings.php:336
+msgid "Add Role Mapping"
+msgstr "Susieti vaidmenį su grupe"
+
+#: templates/settings.php:339
+msgid "To add role mappings, enable “Assign registration group by user role” above."
+msgstr "Norėdami susieti vaidmenis su grupėmis, įjunkite parinktį „Priskirti registracijos grupę pagal naudotojo vaidmenį“."
+
+#: templates/settings.php:346
+msgid "Newsletter preferences"
+msgstr "Naujienlaiškio nuostatos"
+
+#: templates/settings.php:347
+msgid "Enable tracking must be active"
+msgstr "Stebėjimas turi būti įjungtas"
+
+#: templates/settings.php:362
+msgid "Show subscription checkbox on checkout and registration pages"
+msgstr "Rodyti prenumeratos žymimąjį langelį užsakymo ir registracijos puslapiuose"
+
+#: templates/settings.php:369
+msgid "When enabled, all new users — including those signing up or logging in via third-party plugins like <em>Nextend Social Login</em> — are automatically added to your selected Sender list or role-based group."
+msgstr "Įjungus šią parinktį, visi nauji naudotojai, įskaitant besiregistruojančius ar prisijungiančius per kitų kūrėjų įskiepius, tokius kaip <em>Nextend Social Login</em>, automatiškai įtraukiami į pasirinktą „Sender“ sąrašą arba jų vaidmeniui priskirtą grupę."
+
+#: templates/settings.php:371
+msgid "When disabled, no subscriber is created during registration or login, regardless of opt-in value."
+msgstr "Išjungus šią parinktį, naudotojui registruojantis ar prisijungiant prenumeratoriaus profilis nekuriamas, nepaisant prenumeratos pasirinkimo."
+
+#: templates/settings.php:374
+msgid "Note: This only applies to users who register without adding items to their cart. Once a cart is created, Sender still adds the user with active transactional email status for automations like cart recovery and advance filters"
+msgstr "Pastaba: tai taikoma tik naudotojams, kurie registruojasi neįsidėję prekių į krepšelį. Sukūrus krepšelį, „Sender“ vis tiek prideda naudotoją ir aktyvina operacijų el. laiškus, kad veiktų tokios funkcijos kaip krepšelio atkūrimas ir išplėstiniai filtrai."
+
+#: templates/settings.php:392
+msgid "Pre-check subscription box on checkout and registration"
+msgstr "Iš anksto pažymėti prenumeratos langelį užsakymo ir registracijos puslapiuose"
+
+#: templates/settings.php:394
+msgid "Requires \"Show subscription checkbox\" enabled."
+msgstr "Reikia įjungti parinktį „Rodyti prenumeratos žymimąjį langelį“."
+
+#: templates/settings.php:402
+msgid "Subscription checkbox label text"
+msgstr "Prenumeratos žymimojo langelio tekstas"
+
+#: templates/settings.php:408
+msgid "e.g. Subscribe to our newsletter"
+msgstr "Pvz., „Prenumeruokite mūsų naujienlaiškį“"
+
+#: templates/settings.php:412
+msgid "This text appears next to the subscription checkbox on checkout and registration pages. You can customize it to better match your brand voice."
+msgstr "Šis tekstas rodomas šalia prenumeratos žymimojo langelio užsakymo ir registracijos puslapiuose. Galite jį pritaikyti prie savo prekės ženklo stiliaus."
+
+#: templates/settings.php:423
+msgid "Save settings"
+msgstr "Išsaugoti nustatymus"
+
+#: templates/settings.php:428 templates/settings.php:455
+msgid "Sync with Sender"
+msgstr "Sinchronizuoti su „Sender“"
+
+#: templates/settings.php:441
+msgid "Import all subscribers and orders from your WooCommerce store into your Sender account."
+msgstr "Importuokite visus prenumeratorius ir užsakymus iš „WooCommerce“ parduotuvės į savo „Sender“ paskyrą."
+
+#: templates/settings.php:447
+msgid "Sync status"
+msgstr "Sinchronizavimo būsena"
+
+#: templates/settings.php:449
+msgid "Status updates automatically, no refresh needed."
+msgstr "Būsena atnaujinama automatiškai. Puslapio atnaujinti nereikia."
+
+#: templates/settings.php:460
+msgid "Cancel sync"
+msgstr "Atšaukti sinchronizavimą"
+
+#: templates/settings.php:466
+msgid "See your store information"
+msgstr "Peržiūrėti parduotuvės informaciją"
+
+#: templates/settings.php:467
+msgid "Last successful sync:"
+msgstr "Paskutinis sėkmingas sinchronizavimas:"
+
+#: templates/settings.php:473
+msgid "Download the sync log to check progress or troubleshoot issues."
+msgstr "Atsisiųskite sinchronizavimo žurnalą, kad galėtumėte patikrinti eigą arba nustatyti trikčių priežastis."
+
+#: templates/settings.php:476
+msgid "Download Sync Log"
+msgstr "Atsisiųsti sinchronizavimo žurnalą"
+
+#: templates/settings.php:480
+msgid "Cancellation stops remaining work. Data already sent to Sender is kept."
+msgstr "Atšaukus sinchronizavimą likę darbai sustabdomi. Į „Sender“ jau išsiųsti duomenys išsaugomi."
+
+#: templates/settings.php:489
+msgid "Store update"
+msgstr "Parduotuvės atnaujinimas"
+
+#: templates/settings.php:491
+msgid "Keeps existing store data compatible with this plugin version."
+msgstr "Užtikrina esamų parduotuvės duomenų suderinamumą su šia įskiepio versija."
+
+#: templates/settings.php:501
+msgid "Resume update"
+msgstr "Pratęsti atnaujinimą"
+
+#: templates/settings.php:510
+msgid "for documentation of WooCommerce plugin"
+msgstr "jei norite peržiūrėti „WooCommerce“ įskiepio dokumentaciją"
+
+#: templates/settings.php:517
+msgid "Contacting Sender support? Download and attach this ZIP with your configuration details, latest sync log, and store update status."
+msgstr "Kreipiatės į „Sender“ pagalbos komandą? Atsisiųskite ir pridėkite šį ZIP archyvą su konfigūracijos duomenimis, paskutinio sinchronizavimo žurnalu ir parduotuvės atnaujinimo būsena."
+
+#: templates/settings.php:522
+msgid "Download support file"
+msgstr "Atsisiųsti pagalbos failą"
+
+#: templates/settings.php:610
+msgid "This field cannot be empty."
+msgstr "Šis laukas negali būti tuščias."
+
+#: templates/settings.php:612
+msgid "Select an option"
+msgstr "Pasirinkite parinktį"
+
+#: templates/widget_options.php:3
+msgid "Select form"
+msgstr "Pasirinkite formą"
+
+#: templates/widget_options.php:6
+msgid "Select your form"
+msgstr "Pasirinkite savo formą"
+
+#: uninstall.php:43
+msgid "Could not preserve Sender cart IDs. Please retry deleting the plugin."
+msgstr "Nepavyko išsaugoti „Sender“ krepšelių identifikatorių. Bandykite dar kartą pašalinti įskiepį."

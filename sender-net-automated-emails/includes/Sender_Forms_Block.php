@@ -27,7 +27,11 @@ class Sender_Forms_Block
         wp_localize_script(
             'sender-forms-block',
             'senderFormsBlockData',
-            array('formsData' => $this->get_forms_data())
+            array(
+                'formsData' => $this->get_forms_data(),
+                'selectForm' => __('Select form', 'sender-net-automated-emails'),
+                'selectYourForm' => __('Select your form', 'sender-net-automated-emails'),
+            )
         );
     }
 

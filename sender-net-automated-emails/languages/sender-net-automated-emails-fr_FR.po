@@ -1,0 +1,551 @@
+# Copyright (C) 2026 Sender.net
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sender Net Automated Emails 2.12.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sender-net-automated-emails/\n"
+"POT-Creation-Date: 2026-12-04 16:13+0000\n"
+"PO-Revision-Date: 2026-12-04 22:50+0000\n"
+"Last-Translator: Sender\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: sender-net-automated-emails\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. Plugin Name of the plugin
+#: sender.php:8
+msgid "Sender.net email marketing"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: sender.php:9
+#: sender.php:13
+msgid "https://sender.net"
+msgstr ""
+
+#. Description of the plugin
+#: sender.php:10
+msgid "If you're looking for a plugin that will turn your email & SMS marketing into a highly-profitable marketing channel — look no further, Sender's here to help. User-friendly and a super effective tool that will ease your marketing efforts instantly."
+msgstr ""
+
+#. Author of the plugin
+#: sender.php:12
+msgid "Sender"
+msgstr ""
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:14
+#: templates/forms-guide.php:50
+msgid "Sender.net Form"
+msgstr "Formulaire Sender.net"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:29
+msgid "Form"
+msgstr "Formulaire"
+
+#: divi-extension/includes/modules/SenderForm/SenderForm.php:33
+msgid "Select the embedded form to display in the page"
+msgstr "Sélectionnez le formulaire intégré à afficher sur la page."
+
+#: includes/Sender_API.php:113
+msgid "Could not connect to Sender. Please try again."
+msgstr "Impossible de se connecter à Sender. Veuillez réessayer."
+
+#: includes/Sender_API.php:120
+msgid "Incorrect API key."
+msgstr "Clé API incorrecte."
+
+#: includes/Sender_API.php:128
+#: includes/Sender_Automated_Emails.php:184
+msgid "Could not verify your Sender account. Please try again."
+msgstr "Impossible de vérifier votre compte Sender. Veuillez réessayer."
+
+#: includes/Sender_WooCommerce.php:176
+msgid "Subscribed to newsletter"
+msgstr "Abonnement à la newsletter actif"
+
+#: includes/Sender_WooCommerce.php:184
+msgid "You should ask your customers for permission before you subscribe them to your marketing emails."
+msgstr "Demandez l’accord de vos clients avant de les inscrire à vos e-mails marketing."
+
+#: templates/forms-guide.php:12
+#: templates/settings.php:176
+msgid "Forms"
+msgstr "Formulaires"
+
+#: templates/forms-guide.php:13
+msgid "Add an active embedded form from Sender to your WordPress site."
+msgstr "Ajoutez un formulaire intégré actif de Sender à votre site WordPress."
+
+#: templates/forms-guide.php:16
+msgid "Manage forms in Sender"
+msgstr "Gérer les formulaires dans Sender"
+
+#: templates/forms-guide.php:20
+msgid "Add a form to WordPress"
+msgstr "Ajouter un formulaire à WordPress"
+
+#: templates/forms-guide.php:25
+msgid "Block editor"
+msgstr "Éditeur de blocs"
+
+#. translators: %s: Sender form block name.
+#: templates/forms-guide.php:28
+#, php-format
+msgid "Open a page or post, insert %s, and select your form."
+msgstr "Ouvrez une page ou un article, insérez %s et sélectionnez votre formulaire."
+
+#: templates/forms-guide.php:35
+msgid "WordPress widgets"
+msgstr "Widgets WordPress"
+
+#. translators: %1$s: WordPress Widgets menu path. %2$s: Sender form widget name.
+#: templates/forms-guide.php:38
+#, php-format
+msgid "If your theme has widget areas, go to %1$s, add %2$s, and select your form."
+msgstr "Si votre thème comporte des zones de widgets, ouvrez %1$s, ajoutez %2$s et sélectionnez votre formulaire."
+
+#: templates/forms-guide.php:39
+msgid "Appearance → Widgets"
+msgstr "Apparence → Widgets"
+
+#: templates/forms-guide.php:46
+msgid "Divi Builder"
+msgstr "Divi Builder"
+
+#. translators: %s: Sender form module name.
+#: templates/forms-guide.php:49
+#, php-format
+msgid "Add the %s module and select your form in its settings."
+msgstr "Ajoutez le module %s et sélectionnez votre formulaire dans ses réglages."
+
+#: templates/forms-guide.php:58
+msgid "Form missing?"
+msgstr "Un formulaire manque à l’appel ?"
+
+#: templates/forms-guide.php:59
+msgid "Check that it’s an active embedded form in Sender. Then reopen your editor."
+msgstr "Vérifiez qu’il s’agit d’un formulaire intégré actif dans Sender, puis rouvrez votre éditeur."
+
+#: templates/Sender_Templates_Loader.php:242
+msgid "Unable to create the support file. Please try again."
+msgstr "Impossible de créer le fichier d’assistance. Veuillez réessayer."
+
+#: templates/settings.php:13
+msgid "A one-time store update is running in the background."
+msgstr "Une mise à jour ponctuelle de la boutique est en cours en arrière-plan."
+
+#: templates/settings.php:14
+msgid "The store update has not finished. You can resume it below."
+msgstr "La mise à jour de la boutique est inachevée. Vous pouvez la reprendre ci-dessous."
+
+#: templates/settings.php:15
+msgid "Cart link check completed."
+msgstr "La vérification des liens de panier est terminée."
+
+#: templates/settings.php:16
+msgid "No saved cart updates needed."
+msgstr "Les paniers enregistrés ne nécessitent aucune mise à jour."
+
+#: templates/settings.php:17
+msgid "Connect your store to continue this update."
+msgstr "Connectez votre boutique pour poursuivre cette mise à jour."
+
+#: templates/settings.php:18
+msgid "Could not resume the update. Please try again."
+msgstr "Impossible de reprendre la mise à jour. Veuillez réessayer."
+
+#: templates/settings.php:19
+#, php-format
+msgid "Cart updates sent: %s"
+msgstr "Mises à jour de paniers envoyées : %s"
+
+#: templates/settings.php:23
+#: templates/settings.php:34
+msgid "Cancelling sync. Waiting for the worker to stop before another sync can start."
+msgstr "Annulation de la synchronisation en cours. Une nouvelle synchronisation pourra démarrer dès que la tâche en cours sera arrêtée."
+
+#: templates/settings.php:24
+#: templates/settings.php:35
+msgid "Sync cancelled. Data already sent to Sender has been kept."
+msgstr "Synchronisation annulée. Les données déjà envoyées à Sender sont conservées."
+
+#: templates/settings.php:26
+msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
+msgstr "Le suivi est désactivé. Activez-le dans les réglages pour synchroniser les clients et les commandes."
+
+#: templates/settings.php:27
+msgid "Sync is queued and waiting to start."
+msgstr "La synchronisation est en file d’attente. Elle n’a pas encore démarré."
+
+#: templates/settings.php:28
+msgid "Preparing your shop data for sync."
+msgstr "Préparation des données de votre boutique pour la synchronisation."
+
+#: templates/settings.php:29
+msgid "Syncing customers with Sender."
+msgstr "Synchronisation des clients avec Sender."
+
+#: templates/settings.php:30
+msgid "Syncing orders with Sender."
+msgstr "Synchronisation des commandes avec Sender."
+
+#: templates/settings.php:31
+msgid "Sync stopped before completion. Check the sync log and try again."
+msgstr "La synchronisation s’est arrêtée avant la fin. Consultez le journal de synchronisation et réessayez."
+
+#: templates/settings.php:32
+#: templates/settings.php:44
+msgid "Sync completed successfully."
+msgstr "Synchronisation terminée avec succès."
+
+#: templates/settings.php:33
+msgid "Sync completion could not be confirmed."
+msgstr "Impossible de confirmer la fin de la synchronisation."
+
+#: templates/settings.php:36
+msgid "Could not request cancellation. Please try again."
+msgstr "Impossible de demander l’annulation. Veuillez réessayer."
+
+#: templates/settings.php:39
+msgid "Sync is queued."
+msgstr "Synchronisation en file d’attente."
+
+#: templates/settings.php:40
+msgid "Sync is in progress."
+msgstr "Synchronisation en cours."
+
+#: templates/settings.php:41
+msgid "Sync is being cancelled."
+msgstr "Annulation de la synchronisation en cours."
+
+#: templates/settings.php:42
+msgid "Sync was cancelled."
+msgstr "Synchronisation annulée."
+
+#: templates/settings.php:43
+#: templates/settings.php:45
+msgid "Sync needs attention."
+msgstr "La synchronisation nécessite votre attention."
+
+#: templates/Sender_Templates_Loader.php:341
+msgid "Automatic database setup retries have paused. After fixing the database issue, reopen Sender settings after five minutes to retry."
+msgstr "Les tentatives automatiques de configuration de la base de données sont suspendues. Après avoir corrigé le problème, attendez cinq minutes puis rouvrez les réglages de Sender pour réessayer."
+
+#: templates/Sender_Templates_Loader.php:338
+msgid "Existing carts reference missing owners. Restore the Sender users table from a matching backup of this site."
+msgstr "Les paniers existants sont associés à des utilisateurs introuvables. Restaurez la table des utilisateurs de Sender à partir d’une sauvegarde correspondante de ce site."
+
+#: templates/Sender_Templates_Loader.php:340
+msgid "Sender could not finish setting up its database tables. It will retry automatically. If this message persists, contact your hosting provider or Sender support."
+msgstr "Sender n’a pas pu terminer la configuration de ses tables de base de données. Une nouvelle tentative aura lieu automatiquement. Si ce message persiste, contactez votre hébergeur ou l’assistance Sender."
+
+#: templates/settings.php:64
+msgid "View sync status"
+msgstr "Voir l’état de la synchronisation"
+
+#: templates/settings.php:75
+#: templates/settings.php:110
+msgid "Sender logo"
+msgstr "Logo de Sender"
+
+#: templates/settings.php:82
+msgid "Enter your API key"
+msgstr "Saisissez votre clé API"
+
+#: templates/settings.php:86
+msgid "Paste your API key here"
+msgstr "Collez votre clé API ici"
+
+#: templates/settings.php:90
+msgid "Begin"
+msgstr "Commencer"
+
+#: templates/settings.php:95
+#: templates/settings.php:508
+msgid "Click here"
+msgstr "Cliquez ici"
+
+#: templates/settings.php:97
+msgid "if you are not sure where to find it"
+msgstr "si vous ne savez pas où la trouver"
+
+#: templates/settings.php:122
+msgid "Connected account"
+msgstr "Compte connecté"
+
+#: templates/settings.php:132
+msgid "Change user"
+msgstr "Changer d’utilisateur"
+
+#: templates/settings.php:137
+msgid "Confirm Delete"
+msgstr "Confirmer la suppression"
+
+#: templates/settings.php:142
+msgid "This will disconnect the store from your Sender account."
+msgstr "Votre boutique sera déconnectée de votre compte Sender."
+
+#: templates/settings.php:151
+msgid "Delete subscribers associated with this store"
+msgstr "Supprimer les abonnés associés à cette boutique"
+
+#: templates/settings.php:156
+msgid "No"
+msgstr "Non"
+
+#: templates/settings.php:161
+msgid "Yes"
+msgstr "Oui"
+
+#: templates/settings.php:173
+msgid "Sender settings"
+msgstr "Réglages de Sender"
+
+#: templates/settings.php:174
+msgid "Settings"
+msgstr "Réglages"
+
+#: templates/settings.php:175
+msgid "Sync"
+msgstr "Synchronisation"
+
+#: templates/settings.php:177
+#: templates/settings.php:514
+msgid "Support"
+msgstr "Assistance"
+
+#: templates/settings.php:181
+msgid "Store settings"
+msgstr "Réglages de la boutique"
+
+#: templates/settings.php:184
+msgid "Tracking and groups"
+msgstr "Suivi et groupes"
+
+#: templates/settings.php:199
+msgid "Enable tracking"
+msgstr "Activer le suivi"
+
+#: templates/settings.php:205
+#: templates/settings.php:272
+#: templates/settings.php:368
+msgid "Tip:"
+msgstr "Conseil :"
+
+#: templates/settings.php:206
+msgid "Enabling tracking allows the plugin to monitor customer activity such as cart behavior and checkout progress."
+msgstr "Le suivi permet à l’extension d’observer l’activité des clients, notamment les modifications du panier et la progression de la commande."
+
+#: templates/settings.php:208
+msgid "When enabled, new carts and subscriber profiles will be automatically created and updated in real time."
+msgstr "Lorsque le suivi est activé, les nouveaux paniers et profils d’abonnés sont automatiquement créés et mis à jour en temps réel."
+
+#: templates/settings.php:216
+msgid "Save Customers who made a purchase to:"
+msgstr "Enregistrer les clients ayant effectué un achat dans :"
+
+#: templates/settings.php:225
+#: templates/settings.php:246
+#: templates/settings.php:611
+msgid "Select a list"
+msgstr "Sélectionner une liste"
+
+#: templates/settings.php:238
+msgid "Save New registrations to:"
+msgstr "Enregistrer les nouvelles inscriptions dans :"
+
+#: templates/settings.php:266
+msgid "Assign registration group by user role"
+msgstr "Attribuer le groupe à l’inscription selon le rôle de l’utilisateur"
+
+#: templates/settings.php:273
+msgid "WordPress includes built-in roles like <em>Administrator</em>, <em>Editor</em>, and <em>Subscriber</em>."
+msgstr "WordPress comprend des rôles prédéfinis tels que <em>Administrateur/administratrice</em>, <em>Éditeur/éditrice</em> et <em>Abonné / abonnée</em>."
+
+#: templates/settings.php:274
+msgid "WooCommerce adds roles such as <em>Customer</em> and <em>Shop Manager</em>."
+msgstr "WooCommerce ajoute des rôles tels que <em>Client</em> et <em>Gestionnaire de boutique</em>."
+
+#: templates/settings.php:276
+msgid "When this option is enabled, new users will automatically be assigned to a Sender group based on their role."
+msgstr "Lorsque cette option est activée, chaque nouvel utilisateur est automatiquement affecté à un groupe Sender selon son rôle."
+
+#: templates/settings.php:279
+msgid "These role-to-group mappings will also be used when exporting your store data to the Sender application."
+msgstr "Ces associations entre rôles et groupes sont également utilisées lors de l’exportation des données de votre boutique vers Sender."
+
+#: templates/settings.php:282
+msgid "Note: Enabling role-based group mapping will disable the \"Save New registrations to\" option, since both options cannot be active at the same time."
+msgstr "Remarque : activer l’attribution de groupes selon le rôle désactive l’option « Enregistrer les nouvelles inscriptions dans ». Ces deux options sont incompatibles."
+
+#: templates/settings.php:290
+msgid "User Role"
+msgstr "Rôle de l’utilisateur"
+
+#: templates/settings.php:291
+msgid "Sender Group"
+msgstr "Groupe Sender"
+
+#: templates/settings.php:305
+#: templates/settings.php:613
+msgid "Select role"
+msgstr "Sélectionner un rôle"
+
+#: templates/settings.php:314
+#: templates/settings.php:614
+msgid "Select group"
+msgstr "Sélectionner un groupe"
+
+#: templates/settings.php:323
+#: templates/settings.php:615
+msgid "Remove"
+msgstr "Retirer"
+
+#: templates/settings.php:331
+msgid "No role mappings."
+msgstr "Aucune association de rôle."
+
+#: templates/settings.php:336
+msgid "Add Role Mapping"
+msgstr "Ajouter une association de rôle"
+
+#: templates/settings.php:339
+msgid "To add role mappings, enable “Assign registration group by user role” above."
+msgstr "Pour ajouter des associations, activez « Attribuer le groupe à l’inscription selon le rôle de l’utilisateur » ci-dessus."
+
+#: templates/settings.php:346
+msgid "Newsletter preferences"
+msgstr "Préférences de la newsletter"
+
+#: templates/settings.php:347
+msgid "Enable tracking must be active"
+msgstr "Le suivi doit être activé"
+
+#: templates/settings.php:362
+msgid "Show subscription checkbox on checkout and registration pages"
+msgstr "Afficher la case d’abonnement sur les pages de commande et d’inscription"
+
+#: templates/settings.php:369
+msgid "When enabled, all new users — including those signing up or logging in via third-party plugins like <em>Nextend Social Login</em> — are automatically added to your selected Sender list or role-based group."
+msgstr "Lorsque cette option est activée, tous les nouveaux utilisateurs sont automatiquement ajoutés à la liste Sender choisie ou au groupe associé à leur rôle, y compris ceux qui s’inscrivent ou se connectent via une extension telle que <em>Nextend Social Login</em>."
+
+#: templates/settings.php:371
+msgid "When disabled, no subscriber is created during registration or login, regardless of opt-in value."
+msgstr "Lorsque cette option est désactivée, aucun abonné n’est créé à l’inscription ou à la connexion, quelle que soit la valeur du consentement."
+
+#: templates/settings.php:374
+msgid "Note: This only applies to users who register without adding items to their cart. Once a cart is created, Sender still adds the user with active transactional email status for automations like cart recovery and advance filters"
+msgstr "Remarque : cela concerne uniquement les utilisateurs qui s’inscrivent sans ajouter d’article au panier. Dès qu’un panier est créé, Sender ajoute l’utilisateur avec un statut actif pour les e-mails transactionnels, notamment pour la relance de panier et les filtres avancés."
+
+#: templates/settings.php:392
+msgid "Pre-check subscription box on checkout and registration"
+msgstr "Précocher la case d’abonnement lors de la commande et de l’inscription"
+
+#: templates/settings.php:394
+msgid "Requires \"Show subscription checkbox\" enabled."
+msgstr "Nécessite l’activation de l’option « Afficher la case d’abonnement sur les pages de commande et d’inscription »."
+
+#: templates/settings.php:402
+msgid "Subscription checkbox label text"
+msgstr "Libellé de la case d’abonnement"
+
+#: templates/settings.php:408
+msgid "e.g. Subscribe to our newsletter"
+msgstr "P. ex. : Abonnez-vous à notre newsletter"
+
+#: templates/settings.php:412
+msgid "This text appears next to the subscription checkbox on checkout and registration pages. You can customize it to better match your brand voice."
+msgstr "Ce texte apparaît à côté de la case d’abonnement lors de la commande et de l’inscription. Vous pouvez l’adapter au ton de votre marque."
+
+#: templates/settings.php:423
+msgid "Save settings"
+msgstr "Enregistrer les réglages"
+
+#: templates/settings.php:428
+#: templates/settings.php:455
+msgid "Sync with Sender"
+msgstr "Synchroniser avec Sender"
+
+#: templates/settings.php:441
+msgid "Import all subscribers and orders from your WooCommerce store into your Sender account."
+msgstr "Importez tous les abonnés et toutes les commandes de votre boutique WooCommerce dans votre compte Sender."
+
+#: templates/settings.php:447
+msgid "Sync status"
+msgstr "État de la synchronisation"
+
+#: templates/settings.php:449
+msgid "Status updates automatically, no refresh needed."
+msgstr "L’état se met à jour automatiquement, sans avoir à actualiser la page."
+
+#: templates/settings.php:460
+msgid "Cancel sync"
+msgstr "Annuler la synchronisation"
+
+#: templates/settings.php:466
+msgid "See your store information"
+msgstr "Voir les informations de la boutique"
+
+#: templates/settings.php:467
+msgid "Last successful sync:"
+msgstr "Dernière synchronisation réussie :"
+
+#: templates/settings.php:473
+msgid "Download the sync log to check progress or troubleshoot issues."
+msgstr "Téléchargez le journal de synchronisation pour suivre la progression ou diagnostiquer un problème."
+
+#: templates/settings.php:476
+msgid "Download Sync Log"
+msgstr "Télécharger le journal de synchronisation"
+
+#: templates/settings.php:480
+msgid "Cancellation stops remaining work. Data already sent to Sender is kept."
+msgstr "L’annulation arrête les tâches restantes. Les données déjà envoyées à Sender sont conservées."
+
+#: templates/settings.php:489
+msgid "Store update"
+msgstr "Mise à jour de la boutique"
+
+#: templates/settings.php:491
+msgid "Keeps existing store data compatible with this plugin version."
+msgstr "Assure la compatibilité des données existantes de la boutique avec cette version de l’extension."
+
+#: templates/settings.php:501
+msgid "Resume update"
+msgstr "Reprendre la mise à jour"
+
+#: templates/settings.php:510
+msgid "for documentation of WooCommerce plugin"
+msgstr "pour consulter la documentation de l’extension WooCommerce"
+
+#: templates/settings.php:517
+msgid "Contacting Sender support? Download and attach this ZIP with your configuration details, latest sync log, and store update status."
+msgstr "Vous contactez l’assistance Sender ? Téléchargez cette archive ZIP et joignez-la à votre demande. Elle contient votre configuration, le dernier journal de synchronisation et l’état de la mise à jour de la boutique."
+
+#: templates/settings.php:522
+msgid "Download support file"
+msgstr "Télécharger le fichier d’assistance"
+
+#: templates/settings.php:610
+msgid "This field cannot be empty."
+msgstr "Ce champ ne peut pas être vide."
+
+#: templates/settings.php:612
+msgid "Select an option"
+msgstr "Sélectionner une option"
+
+#: templates/widget_options.php:3
+msgid "Select form"
+msgstr "Sélectionner un formulaire"
+
+#: templates/widget_options.php:6
+msgid "Select your form"
+msgstr "Sélectionnez votre formulaire"
+
+#: uninstall.php:43
+msgid "Could not preserve Sender cart IDs. Please retry deleting the plugin."
+msgstr "Impossible de conserver les identifiants de panier Sender. Veuillez réessayer de supprimer l’extension."
