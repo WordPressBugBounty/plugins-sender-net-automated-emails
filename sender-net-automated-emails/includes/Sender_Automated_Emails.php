@@ -5,6 +5,9 @@ if (!defined('ABSPATH')) {
 }
 
 require_once 'Sender_Helper.php';
+require_once __DIR__ . '/Sender_Profile_Sync.php';
+require_once __DIR__ . '/integrations/Sender_PMPro.php';
+require_once __DIR__ . '/Sender_Registration_Consent_Sync.php';
 
 class Sender_Automated_Emails
 {
@@ -12,6 +15,8 @@ class Sender_Automated_Emails
             'sender_api_key' => false,
             'sender_resource_key' => false,
             'sender_allow_tracking' => false,
+            'sender_disable_campaign_attribution' => false,
+            'sender_disable_form_view_tracking' => false,
             'sender_customers_list' => 0,
             'sender_registration_list' => 0,
             'sender_store_register' => false,
@@ -23,6 +28,7 @@ class Sender_Automated_Emails
             'sender_forms_data' => false,
             'sender_synced_data_date' => false,
             'sender_subscribe_label' => false,
+            Sender_PMPro::CONSENT_OPTION => [],
             'sender_subscribe_to_newsletter_string' => 'Register to our newsletter',
             'sender_forms_data_last_update' => 0,
             'sender_checkbox_newsletter_on_checkout' => false,
@@ -34,6 +40,7 @@ class Sender_Automated_Emails
     public $senderBaseFile;
     public $senderApi;
     private $networkInstaller;
+    private $registrationChoices = [];
 
     public function __construct($senderBaseFile)
     {
@@ -74,6 +81,8 @@ class Sender_Automated_Emails
             require_once __DIR__ . '/Sender_Cart_Recovery_Sync.php';
             new Sender_Cart_Recovery_Sync($this->senderApi);
         }
+
+        add_action(Sender_Registration_Consent_Sync::ACTION, [Sender_Registration_Consent_Sync::class, 'deliver'], 10, 4);
 
         if (!$this->senderApiKey() || get_option('sender_account_disconnected')) {
             return;
@@ -130,8 +139,11 @@ class Sender_Automated_Emails
             // User registration/login actions
             add_action('user_register', [$this, 'subscriberVisitorCreationRegister'], 10, 1);
             add_action('wp_login', [$this, 'subscriberVisitorCreationLogin'], 10, 2);
+            new Sender_PMPro($this);
 
             // Track visitor script
+            // Resolve pending consent before wp_enqueue_scripts can request the same resource key.
+            add_action('wp_head', [$this, 'retryRegistrationOptIn'], 0);
             add_action('wp_head', [$this, 'outputSenderTrackVisitorsScript']);
         }
 
@@ -169,7 +181,11 @@ class Sender_Automated_Emails
             if (isset($updates[$name])) {
                 //Handle login before all
                 if ($name === 'sender_api_key') {
-                    update_option('sender_api_key', sanitize_text_field($updates[$name]));
+                    $apiKey = sanitize_text_field($updates[$name]);
+                    if ($apiKey !== get_option('sender_api_key')) {
+                        delete_option('sender_resource_key');
+                    }
+                    update_option('sender_api_key', $apiKey);
                     $user = $this->senderApi->senderGetAccount();
                     if (!$user) {
                         update_option('sender_account_disconnected', true);
@@ -190,6 +206,16 @@ class Sender_Automated_Emails
 
                     update_option('sender_account_disconnected', false);
                     unset($updates[$name]);
+                    continue;
+                }
+
+                if (in_array($name, ['sender_disable_campaign_attribution', 'sender_disable_form_view_tracking'], true) &&
+                    !in_array($updates[$name], ['0', '1', 0, 1, false, true], true)) {
+                    continue;
+                }
+
+                if ($name === Sender_PMPro::CONSENT_OPTION) {
+                    Sender_PMPro::saveMapping($updates[$name]);
                     continue;
                 }
 
@@ -255,7 +281,6 @@ class Sender_Automated_Emails
         if (isset($user->account)) {
             update_option('sender_account_title', $user->account->title);
             update_option('sender_account_plan_type', $user->account->active_plan->type);
-            update_option('sender_resource_key', $user->account->resource_key);
         }
 
         return true;
@@ -299,6 +324,16 @@ class Sender_Automated_Emails
         return $this;
     }
 
+    public function isCampaignAttributionDisabled()
+    {
+        return in_array(get_option('sender_disable_campaign_attribution'), ['1', 1, true], true);
+    }
+
+    public function isFormViewTrackingDisabled()
+    {
+        return in_array(get_option('sender_disable_form_view_tracking'), ['1', 1, true], true);
+    }
+
     public function insertSdkScript($isAdmin = true)
     {
         $key = $this->senderApi->senderGetResourceKey();
@@ -306,6 +341,10 @@ class Sender_Automated_Emails
             return;
         }
 
+        $options = array_filter([
+            'disableAttribution' => $this->isCampaignAttributionDisabled(),
+            'disableFormAnalytics' => $this->isFormViewTrackingDisabled(),
+        ]);
         $script_url = $isAdmin
                 ? 'https://cdn.sender.net/accounts_resources/universal.js?explicit=true'
                 : 'https://cdn.sender.net/accounts_resources/universal.js';
@@ -324,7 +363,7 @@ class Sender_Automated_Emails
                 a.src = d;
                 m.parentNode.insertBefore(a, m)
             })(window, document, 'script', '<?php echo esc_url($script_url); ?>', 'sender');
-            sender('<?php echo esc_js($key); ?>');
+            sender('<?php echo esc_js($key); ?>'<?php if ($options) { echo ', ' . wp_json_encode($options); } ?>);
         </script>
         <?php
 
@@ -368,39 +407,72 @@ class Sender_Automated_Emails
 
     public function subscriberVisitorCreationRegister($userId)
     {
-        // Only subscribe users automatically if the admin enabled this
-        if (!get_option('sender_subscribe_label')) {
-            return;
-        }
-
-        $this->updateUserEmailMarketingConsentFromValue($userId, $_POST['sender_newsletter'] ?? 0);
-
-        set_transient(Sender_Helper::TRANSIENT_LOG_IN, 1, 15);
+        $this->queueRegistrationSync($userId, Sender_Helper::submittedNewsletterConsent());
     }
 
     public function subscriberVisitorCreationLogin($uname, $user)
     {
-        // Only subscribe users automatically if the admin enabled this
+        $this->queueRegistrationSync($user->ID, Sender_Helper::submittedNewsletterConsent());
+    }
+
+    public function queueRegistrationSync($userId, ?bool $consent): void
+    {
         if (!get_option('sender_subscribe_label')) {
             return;
         }
 
-        $this->updateUserEmailMarketingConsentFromValue($user->ID, $_POST['sender_newsletter'] ?? 0);
+        if ($consent === true) {
+            // Registration and automatic login can both report the same checkbox in one request.
+            $site = get_current_blog_id();
+            if (($this->registrationChoices[$site][$userId] ?? null) !== true
+                && Sender_Registration_Consent_Sync::canStartExplicitOptIn($userId)) {
+                $this->registrationChoices[$site][$userId] = true;
+                // Queue the neutral refresh before delivery so a later opt-out survives a slow POST.
+                Sender_Profile_Sync::registration($userId, null, true);
+                $this->updateUserEmailMarketingConsentFromValue($userId, true);
+                Sender_Registration_Consent_Sync::sendOptIn($userId);
+            } else {
+                Sender_Profile_Sync::registration($userId, null);
+            }
+            return;
+        }
+        if ($consent === false) {
+            $site = get_current_blog_id();
+            if (($this->registrationChoices[$site][$userId] ?? null) !== false) {
+                $this->registrationChoices[$site][$userId] = false;
+                Sender_Profile_Sync::registration($userId, false);
+                $this->updateUserEmailMarketingConsentFromValue($userId, false);
+                Sender_Registration_Consent_Sync::sendOptOut($userId);
+            }
+            return;
+        }
+        Sender_Profile_Sync::registration($userId, $consent);
+    }
 
-        set_transient(Sender_Helper::TRANSIENT_LOG_IN, 1, 15);
+    public function retryRegistrationOptIn(): void
+    {
+        $userId = get_current_user_id();
+        if ($userId && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
+            && !isset($this->registrationChoices[get_current_blog_id()][$userId])) {
+            Sender_Registration_Consent_Sync::retryOnVisit($userId);
+        }
     }
 
     public function outputSenderTrackVisitorsScript()
     {
-        if (get_transient(Sender_Helper::TRANSIENT_LOG_IN)){
-            if (is_user_logged_in()){
-                do_action('sender_track_user_action');
-                $current_user = wp_get_current_user();
-                $user_email = strtolower($current_user->user_email);
-                wp_localize_script(Sender_Helper::SENDER_JS_FILE_NAME, 'senderTrackVisitorData', array('email' => $user_email));
-                delete_transient(Sender_Helper::TRANSIENT_LOG_IN);
-            }
+        if (!is_user_logged_in()) {
+            return;
         }
+
+        $user = wp_get_current_user();
+        $pending = Sender_Profile_Sync::claim($user->ID);
+        if ($pending === null) {
+            return;
+        }
+        do_action('sender_track_user_action', $pending);
+        wp_localize_script(Sender_Helper::SENDER_JS_FILE_NAME, 'senderTrackVisitorData', [
+            'email' => strtolower($user->user_email),
+        ]);
     }
 
     private function addSenderPluginVersion() {
@@ -629,6 +701,7 @@ class Sender_Automated_Emails
                 Sender_Helper::EMAIL_MARKETING_META_KEY,
                 Sender_Helper::generateEmailMarketingConsent($status)
         );
+        update_user_meta($userId, 'sender_newsletter', $isSubscribed ? 1 : 0);
     }
 
 

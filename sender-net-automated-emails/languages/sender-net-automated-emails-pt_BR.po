@@ -2,7 +2,7 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sender.net email marketing 2.12.6\n"
+"Project-Id-Version: Sender.net email marketing 2.12.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sender-net-automated-emails/\n"
 "POT-Creation-Date: 2026-12-04 16:13+0000\n"
 "PO-Revision-Date: 2026-12-04 16:30+0000\n"
@@ -170,8 +170,8 @@ msgid "Sync cancelled. Data already sent to Sender has been kept."
 msgstr "Sincronização cancelada. Os dados já enviados para o Sender foram preservados."
 
 #: templates/settings.php:26
-msgid "Tracking is off. Enable tracking in Settings to sync customers and orders."
-msgstr "O rastreamento está desativado. Ative-o nas configurações para sincronizar clientes e pedidos."
+msgid "Turn on store tracking in Settings to sync customers and orders."
+msgstr "Ative o rastreamento da loja nas configurações para sincronizar clientes e pedidos."
 
 #: templates/settings.php:27
 msgid "Sync is queued and waiting to start."
@@ -317,22 +317,17 @@ msgstr "Configurações da loja"
 msgid "Tracking and groups"
 msgstr "Rastreamento e grupos"
 
-#: templates/settings.php:199
-msgid "Enable tracking"
-msgstr "Ativar rastreamento"
+#: templates/settings.php:205 templates/registration-consent.php:13
+msgid "Enable store tracking"
+msgstr "Ativar o rastreamento da loja"
 
-#: templates/settings.php:205 templates/settings.php:272
-#: templates/settings.php:368
+#: templates/settings.php:210 templates/settings.php:274 templates/settings.php:370
 msgid "Tip:"
 msgstr "Dica:"
 
-#: templates/settings.php:206
-msgid "Enabling tracking allows the plugin to monitor customer activity such as cart behavior and checkout progress."
-msgstr "O rastreamento permite ao plugin acompanhar a atividade dos clientes, como o uso do carrinho e as etapas de finalização da compra."
-
-#: templates/settings.php:208
-msgid "When enabled, new carts and subscriber profiles will be automatically created and updated in real time."
-msgstr "Com essa opção ativa, os novos carrinhos e perfis de assinantes são criados e atualizados automaticamente em tempo real."
+#: templates/settings.php:211
+msgid "Enabling store tracking lets Sender follow cart activity and checkout progress in WooCommerce. When Sender can identify a shopper, it automatically updates their cart and customer profile as they shop."
+msgstr "Ao ativar o rastreamento da loja, o Sender pode acompanhar a atividade do carrinho e as etapas de finalização da compra no WooCommerce. Quando o Sender consegue identificar um cliente, atualiza automaticamente o carrinho e o perfil dele durante as compras."
 
 #: templates/settings.php:216
 msgid "Save Customers who made a purchase to:"
@@ -407,33 +402,33 @@ msgstr "Para associar funções a grupos, ative acima a opção “Atribuir o gr
 msgid "Newsletter preferences"
 msgstr "Preferências da newsletter"
 
-#: templates/settings.php:347
-msgid "Enable tracking must be active"
-msgstr "O rastreamento precisa estar ativo"
+#: templates/settings.php:348
+msgid "Requires store tracking."
+msgstr "Requer o rastreamento da loja."
 
-#: templates/settings.php:362
-msgid "Show subscription checkbox on checkout and registration pages"
-msgstr "Mostrar a caixa de inscrição nas páginas de finalização da compra e de cadastro"
+#: templates/settings.php:362 templates/registration-consent.php:14
+msgid "Sync registered users with Sender"
+msgstr "Sincronizar usuários cadastrados com o Sender"
 
 #: templates/settings.php:369
-msgid "When enabled, all new users — including those signing up or logging in via third-party plugins like <em>Nextend Social Login</em> — are automatically added to your selected Sender list or role-based group."
-msgstr "Com essa opção ativa, todos os novos usuários, inclusive os que se cadastram ou fazem login com plugins de terceiros como o <em>Nextend Social Login</em>, são adicionados automaticamente à lista do Sender selecionada ou ao grupo associado à sua função."
+msgid "Sender can sync contacts to your selected group when they register or log in, including through third-party forms."
+msgstr "O Sender pode sincronizar os contatos com o grupo selecionado quando eles se cadastram ou fazem login, inclusive por formulários de terceiros."
 
 #: templates/settings.php:371
-msgid "When disabled, no subscriber is created during registration or login, regardless of opt-in value."
-msgstr "Com essa opção desativada, nenhum assinante é criado durante o cadastro ou o login, independentemente do consentimento indicado."
+msgid "Turning this on also shows Sender’s newsletter checkbox on WooCommerce checkout, registration, and account details forms."
+msgstr "Ao ativar esta opção, a caixa de inscrição na newsletter do Sender também aparece nos formulários de finalização de compra, cadastro e detalhes da conta do WooCommerce."
 
 #: templates/settings.php:374
-msgid "Note: This only applies to users who register without adding items to their cart. Once a cart is created, Sender still adds the user with active transactional email status for automations like cart recovery and advance filters"
-msgstr "Observação: isso se aplica apenas aos usuários que se cadastram sem adicionar itens ao carrinho. Quando um carrinho é criado, o Sender continua adicionando o usuário com o status de e-mail transacional ativo para recursos como a recuperação de carrinhos e os filtros avançados."
+msgid "Turning this off stops registration and login sync. Cart tracking can still add contacts for transactional email."
+msgstr "Desativar esta opção interrompe a sincronização no cadastro e no login. O rastreamento do carrinho ainda pode adicionar contatos para e-mails transacionais."
 
 #: templates/settings.php:392
 msgid "Pre-check subscription box on checkout and registration"
 msgstr "Deixar marcada a caixa de inscrição na finalização da compra e no cadastro"
 
 #: templates/settings.php:394
-msgid "Requires \"Show subscription checkbox\" enabled."
-msgstr "É necessário ativar a opção “Mostrar a caixa de inscrição”."
+msgid "Enable registration and login sync above."
+msgstr "Ative acima a sincronização no cadastro e no login."
 
 #: templates/settings.php:402
 msgid "Subscription checkbox label text"
@@ -534,3 +529,127 @@ msgstr "Selecione seu formulário"
 #: uninstall.php:43
 msgid "Could not preserve Sender cart IDs. Please retry deleting the plugin."
 msgstr "Não foi possível preservar os IDs dos carrinhos do Sender. Tente excluir o plugin novamente."
+
+#: templates/campaign-attribution.php:32
+msgid "Stop saving campaign information in visitors’ browsers"
+msgstr "Não salvar informações de campanhas no navegador dos visitantes"
+
+#: templates/campaign-attribution.php:35
+msgid "When someone follows a Sender email link, their browser won’t remember who clicked it or which campaign it came from. This also clears previously saved campaign details."
+msgstr "Quando alguém acessa seu site por um link em um e-mail do Sender, o navegador não guarda quem clicou nem de qual campanha veio o link. Esta opção também apaga esses dados de visitas anteriores."
+
+#: templates/campaign-attribution.php:14
+msgid "Stop tracking form views and signup pages"
+msgstr "Parar de monitorar visualizações de formulários e páginas de inscrição"
+
+#: templates/campaign-attribution.php:17
+msgid "The form skips counting views and recording the page where someone signs up. Visitors can still subscribe and confirm by email."
+msgstr "O formulário não contará visualizações nem registrará em qual página a pessoa se inscreveu. Os visitantes ainda podem se inscrever e confirmar a inscrição por e-mail."
+
+#: templates/settings.php:533
+msgid "Privacy"
+msgstr "Privacidade"
+
+#: templates/settings.php:530
+msgid "Form tracking settings"
+msgstr "Configurações de rastreamento de formulários"
+
+#: templates/settings.php:178
+msgid "Advanced"
+msgstr "Avançado"
+
+#: templates/campaign-attribution.php:21 templates/campaign-attribution.php:39
+msgid "SDK option when checked"
+msgstr "Opção do SDK ao marcar a caixa"
+
+#: templates/campaign-attribution.php:41
+msgid "Campaign attribution guide"
+msgstr "Guia de atribuição de campanhas"
+
+#: templates/registration-consent.php:7
+msgid "Paid Memberships Pro (PMPro) registration consent"
+msgstr "Consentimento no cadastro com Paid Memberships Pro (PMPro)"
+
+#: templates/registration-consent.php:8
+msgid "Sender reads the newsletter checkbox already on your PMPro form without adding a second one."
+msgstr "O Sender lê a caixa de inscrição na newsletter que já existe no seu formulário do PMPro sem adicionar outra."
+
+#: templates/registration-consent.php:15
+msgid "Required settings"
+msgstr "Configurações necessárias"
+
+#: templates/registration-consent.php:21
+msgid "On"
+msgstr "Ativada"
+
+#: templates/registration-consent.php:27
+msgid "PMPro newsletter signup is paused until both settings are on."
+msgstr "A inscrição na newsletter pelo PMPro fica pausada até que as duas configurações estejam ativadas."
+
+#: templates/registration-consent.php:18
+msgid "Membership level"
+msgstr "Nível de associação"
+
+#: templates/registration-consent.php:20
+msgid "Off"
+msgstr "Desativado"
+
+#: templates/registration-consent.php:25
+msgid "Choose the membership level that uses this checkbox."
+msgstr "Selecione o nível de associação que usa essa caixa."
+
+#: templates/registration-consent.php:26
+msgid "Checkbox field name"
+msgstr "Nome do campo da caixa de seleção"
+
+#: templates/registration-consent.php:29
+msgid "Enter the checkbox’s HTML name, for example email_consent. Your site developer can help you find it."
+msgstr "Informe o nome HTML da caixa, por exemplo email_consent. Quem desenvolve seu site pode ajudar a encontrá-lo."
+
+#: templates/registration-consent.php:30
+msgid "When PMPro creates the account and confirms membership in the same request, a checked value of 1 or on opts the new member into newsletter emails. A missing or unchecked box leaves consent unchanged."
+msgstr "Quando o PMPro cria a conta e confirma a associação na mesma solicitação, uma caixa marcada com o valor 1 ou on inscreve o novo membro na newsletter. Se a caixa estiver ausente ou desmarcada, o consentimento permanece inalterado."
+
+#: templates/registration-consent.php:31
+msgid "If the checkbox is required, its label should clearly say that members are signing up for the newsletter."
+msgstr "Se a caixa for obrigatória, o rótulo deve indicar claramente que os membros estão se inscrevendo na newsletter."
+
+#: includes/integrations/Sender_PMPro.php:60
+msgid "Choose an available membership level and enter a valid checkbox field name."
+msgstr "Escolha um nível de associação disponível e digite um nome de campo válido."
+
+#: templates/settings.php:476
+msgid "Automatic WordPress cron is disabled. Your store sync relies on your hosting provider’s scheduler. If you’re unsure whether it’s running, ask your host to check."
+msgstr "O cron automático do WordPress está desativado. A sincronização da sua loja depende do agendador de tarefas da sua hospedagem. Se tiver dúvidas sobre o funcionamento, peça ao provedor que verifique."
+
+#: templates/settings.php:478
+msgid "Message copied."
+msgstr "Mensagem copiada."
+
+#: templates/settings.php:479
+msgid "Select and copy the message below."
+msgstr "Selecione e copie a mensagem abaixo."
+
+#: templates/settings.php:480
+msgid "Copy message for my host"
+msgstr "Copiar mensagem para meu provedor de hospedagem"
+
+#: templates/settings.php:484
+msgid "Message for my host"
+msgstr "Mensagem para meu provedor de hospedagem"
+
+#: templates/settings.php:484
+msgid "My site has automatic WordPress cron disabled. Could you check that your scheduler runs WordPress cron regularly so my Sender store sync can process pending jobs?"
+msgstr "O cron automático do WordPress está desativado no meu site. Poderiam verificar se o agendador de tarefas executa o cron do WordPress regularmente para que a sincronização da minha loja com o Sender possa processar as tarefas pendentes?"
+
+#: templates/registration-consent.php:44
+msgid "Add another level"
+msgstr "Adicionar outro nível"
+
+#: includes/integrations/Sender_PMPro.php:91
+msgid "Choose each membership level only once."
+msgstr "Selecione cada nível de associação apenas uma vez."
+
+#: includes/integrations/Sender_PMPro.php:65
+msgid "Multiple membership levels are configured. Reload this page before editing their checkbox mappings."
+msgstr "Há vários níveis de associação configurados. Recarregue esta página antes de editar as caixas de seleção vinculadas a eles."

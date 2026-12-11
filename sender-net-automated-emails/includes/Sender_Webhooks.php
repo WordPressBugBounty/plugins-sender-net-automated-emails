@@ -201,6 +201,18 @@ class Sender_Webhooks
         foreach ($meta_fields as $field) {
             if ($field === Sender_Helper::EMAIL_MARKETING_META_KEY) {
                 if (isset($data['email_marketing_consent']['state'])) {
+                    // A neutral profile sync can echo Sender's pre-registration status.
+                    // An explicit unsubscribe must still take precedence over a queued opt-in.
+                    if ($data[$field]['state'] === Sender_Helper::NOT_SUBSCRIBED
+                        && Sender_Registration_Consent_Sync::hasPendingOptIn($customer_id)) {
+                        continue;
+                    }
+                    // A profile echo (including one already showing unsubscribed) must
+                    // not replace the local decision that identifies a pending store update.
+                    if (in_array($data[$field]['state'], [Sender_Helper::SUBSCRIBED, Sender_Helper::NOT_SUBSCRIBED, Sender_Helper::UNSUBSCRIBED], true)
+                        && Sender_Registration_Consent_Sync::hasPendingOptOut($customer_id)) {
+                        continue;
+                    }
                     update_user_meta($customer_id, Sender_Helper::EMAIL_MARKETING_META_KEY, $data['email_marketing_consent']);
                     update_user_meta($customer_id, 'sender_newsletter', $this->sender_email_status_as_boolean($data['email_marketing_consent']['state']));
                 }

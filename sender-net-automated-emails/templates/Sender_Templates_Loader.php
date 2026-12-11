@@ -41,6 +41,8 @@ class Sender_Templates_Loader
             }
         }
 
+        // Build the map from the role and group controls only.
+        unset($changes['sender_role_group_map']);
         $map = [];
 
         if (!empty($_POST['sender_role_group_map_roles']) && !empty($_POST['sender_role_group_map_groups'])) {
@@ -56,7 +58,11 @@ class Sender_Templates_Loader
             }
         }
 
-        $changes['sender_role_group_map'] = $map;
+        // The WooCommerce form always posts the toggle’s hidden 0, even with tracking off.
+        // The Privacy panel omits the mapping controls and preserves the saved map.
+        if (isset($_POST['sender_enable_role_group_mapping']) || isset($_POST['sender_role_group_map_roles'])) {
+            $changes['sender_role_group_map'] = $map;
+        }
 
         $this->sender->updateSettings($changes);
     }

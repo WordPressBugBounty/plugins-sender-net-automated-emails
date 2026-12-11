@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 require_once 'Sender_Helper.php';
 require_once __DIR__ . '/Sender_Order_Confirmation.php';
 require_once __DIR__ . '/Sender_Guest_Cart_Session.php';
+require_once __DIR__ . '/Sender_Profile_Sync.php';
 
 class Sender_Carts
 {
@@ -77,7 +78,7 @@ class Sender_Carts
 
         //Handle sender_newsletter on create/update account
         add_action('sender_track_user_action', [$this, 'trackUser']);
-        add_action('woocommerce_save_account_details', [$this, 'trackUser'], 10, 1);
+        add_action('woocommerce_save_account_details', [$this, 'trackAccountDetails']);
 
         //Handle admin order edit subscribe to newsletter
         add_action('woocommerce_admin_order_data_after_shipping_address', [$this, 'senderAddNewsletterCheck']);
@@ -151,10 +152,6 @@ class Sender_Carts
                 $senderUser->save();
             }
 
-            if (!empty($_POST['sender_newsletter'])) {
-                $newsletter = true;
-            }
-
             $this->senderUserId = $senderUser->id;
 
             $visitorData = [
@@ -164,11 +161,12 @@ class Sender_Carts
                     'phone' => $order->get_billing_phone(),
             ];
 
-            if(isset($newsletter)){
+            $newsletter = Sender_Helper::submittedNewsletterConsent();
+            if ($newsletter !== null) {
                 $visitorData['newsletter'] = $newsletter;
             }
 
-            $this->sender->senderApi->senderTrackNotRegisteredUsers($visitorData);
+            $this->sender->senderApi->senderTrackNotRegisteredUsers($visitorData, true);
             // Checkout may update a cart that this session already owns. If capture has
             // never tracked one, it can stay local until the customer pays.
             if ($updateCart) {
@@ -314,9 +312,7 @@ class Sender_Carts
             $order->save_meta_data();
         }
 
-        if (get_current_user_id()){
-            $this->trackUser();
-        }
+        $this->trackUserWithConsent($newsletter);
 
         $liveCart = $this->senderFindOwnedSessionCart();
         $differentLiveCart = $liveCart && (int) $liveCart->id !== (int) $order->get_meta(Sender_Helper::SENDER_CART_META, true);
@@ -475,8 +471,8 @@ class Sender_Carts
         $order->save_meta_data();
         do_action('sender_update_customer_data', $email, true);
 
-        if (is_user_logged_in()) {
-            set_transient(Sender_Helper::TRANSIENT_LOG_IN, 1, 0);
+        if ($wpUserId) {
+            Sender_Profile_Sync::checkout($wpUserId);
         }
 
         $liveCart = $this->senderFindOwnedSessionCart();
@@ -582,7 +578,30 @@ class Sender_Carts
         return $sku;
     }
 
-    public function trackUser()
+    public function trackAccountDetails($userId)
+    {
+        if ((int) $userId !== get_current_user_id()) {
+            return;
+        }
+        $newsletter = $this->senderSubscribeNewsletterText() ? Sender_Helper::submittedNewsletterConsent() : null;
+        $this->trackUserWithConsent($newsletter);
+    }
+
+    private function trackUserWithConsent(?bool $newsletter): void
+    {
+        $userId = get_current_user_id();
+        if (!$userId) {
+            return;
+        }
+        if ($newsletter !== null) {
+            // Clear the old registration refresh before processing this new choice.
+            Sender_Profile_Sync::clearRegistration($userId);
+            $this->senderWpNewsletterHandle($userId, $newsletter);
+        }
+        $this->trackUser(['newsletter' => $newsletter]);
+    }
+
+    public function trackUser($syncData = [])
     {
         if (!is_user_logged_in()) {
             return false;
@@ -592,7 +611,8 @@ class Sender_Carts
         $wpId = $wpUser->ID;
         $user = (new Sender_User())->findBy('wp_user_id', $wpId);
 
-        if (isset($_POST['sender_newsletter'])){
+        $syncData = is_array($syncData) ? $syncData : [];
+        if (!$syncData && isset($_POST['sender_newsletter'])) {
             $this->senderWpNewsletterHandle($wpId);
         }
 
@@ -601,11 +621,11 @@ class Sender_Carts
             $user->wp_user_id = $wpId;
             $user->email = strtolower($wpUser->user_email);
             $user->save();
-            $this->sender->senderApi->senderTrackRegisteredUsers($wpId);
+            $this->sender->senderApi->senderTrackRegisteredUsers($wpId, $syncData);
             return true;
         }
 
-        $this->sender->senderApi->senderApiShutdownCallback("senderTrackRegisteredUsers", $wpId);
+        $this->sender->senderApi->senderApiShutdownCallbackMulti('senderTrackRegisteredUsers', [$wpId, $syncData]);
 
         return true;
     }
@@ -643,7 +663,7 @@ class Sender_Carts
                 return null;
             }
             $cartData = serialize($items);
-            $hasIdentity = $this->senderUserId || (!empty($items) && $this->trackUser()) || isset($_COOKIE[self::SENDER_SUBSCRIBER_ID]);
+            $hasIdentity = $this->senderUserId || (!empty($items) && $this->trackUser(['newsletter' => null])) || isset($_COOKIE[self::SENDER_SUBSCRIBER_ID]);
 
             $senderUser = $this->senderFindCurrentUser();
             $cart = $this->senderFindActiveCart($senderUser);
@@ -844,15 +864,7 @@ class Sender_Carts
 
     public function senderGetResourceKey()
     {
-        $key = get_option('sender_resource_key');
-
-        if (!$key) {
-            $user = $this->senderGetAccount();
-            $key = $user->account->resource_key;
-            update_option('sender_resource_key', $key);
-        }
-
-        return $key;
+        return $this->sender->senderApi->senderGetResourceKey();
     }
 
     public function senderAddNewsletterCheck($order = null)

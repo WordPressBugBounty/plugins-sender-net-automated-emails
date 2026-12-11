@@ -23,7 +23,7 @@
         ? __('Cancelling sync. Waiting for the worker to stop before another sync can start.', 'sender-net-automated-emails')
         : ($syncState['status'] === 'cancelled' ? __('Sync cancelled. Data already sent to Sender has been kept.', 'sender-net-automated-emails') : '');
     $syncMessages = [
-        'tracking_disabled' => __('Tracking is off. Enable tracking in Settings to sync customers and orders.', 'sender-net-automated-emails'),
+        'tracking_disabled' => __('Turn on store tracking in Settings to sync customers and orders.', 'sender-net-automated-emails'),
         'queued' => __('Sync is queued and waiting to start.', 'sender-net-automated-emails'),
         'starting' => __('Preparing your shop data for sync.', 'sender-net-automated-emails'),
         'customers' => __('Syncing customers with Sender.', 'sender-net-automated-emails'),
@@ -169,13 +169,18 @@
                 </div>
             </div>
             <div id="sender-store-tools" class="sender-store-tools sender-box sender-br-5<?php echo $wooEnabled ? '' : ' sender-forms-standalone'; ?>">
-                <?php if ($wooEnabled) { ?>
-                    <div class="sender-tools-tabs" role="tablist" aria-label="<?php esc_attr_e('Sender settings', 'sender-net-automated-emails'); ?>">
+                <div class="sender-tools-tabs" role="tablist" aria-label="<?php esc_attr_e('Sender settings', 'sender-net-automated-emails'); ?>">
+                    <?php if ($wooEnabled) { ?>
                         <button type="button" id="sender-tab-settings" class="sender-tools-tab" role="tab" aria-selected="true" aria-controls="sender-settings-panel" tabindex="0"><?php esc_html_e('Settings', 'sender-net-automated-emails'); ?></button>
                         <button type="button" id="sender-tab-sync" class="sender-tools-tab" role="tab" aria-selected="false" aria-controls="sender-sync-panel" tabindex="-1"><?php esc_html_e('Sync', 'sender-net-automated-emails'); ?></button>
-                        <button type="button" id="sender-tab-forms" class="sender-tools-tab" role="tab" aria-selected="false" aria-controls="sender-forms-panel" tabindex="-1"><?php esc_html_e('Forms', 'sender-net-automated-emails'); ?></button>
+                    <?php } ?>
+                    <button type="button" id="sender-tab-forms" class="sender-tools-tab" role="tab" aria-selected="<?php echo $wooEnabled ? 'false' : 'true'; ?>" aria-controls="sender-forms-panel" tabindex="<?php echo $wooEnabled ? '-1' : '0'; ?>"><?php esc_html_e('Forms', 'sender-net-automated-emails'); ?></button>
+                    <button type="button" id="sender-tab-privacy" class="sender-tools-tab" role="tab" aria-selected="false" aria-controls="sender-privacy-panel" tabindex="-1"><?php esc_html_e('Advanced', 'sender-net-automated-emails'); ?></button>
+                    <?php if ($wooEnabled) { ?>
                         <button type="button" id="sender-tab-debug" class="sender-tools-tab" role="tab" aria-selected="false" aria-controls="sender-debug-panel" tabindex="-1"><?php esc_html_e('Support', 'sender-net-automated-emails'); ?></button>
-                    </div>
+                    <?php } ?>
+                </div>
+                <?php if ($wooEnabled) { ?>
                     <form method="post" action="" id="sender-form-settings">
                         <div id="sender-settings-panel" class="sender-tools-panel" role="tabpanel" aria-labelledby="sender-tab-settings">
                             <h2 class="sender-panel-title"><?php esc_html_e('Store settings', 'sender-net-automated-emails'); ?></h2>
@@ -191,23 +196,20 @@
                                         <input class="sender-checkbox"
                                                type="checkbox"
                                                id="sender_allow_tracking"
+                                               aria-describedby="sender-store-tracking-help"
                                                name="sender_allow_tracking"
                                                value="1"
                                                 <?php checked(get_option('sender_allow_tracking'), 1); ?>>
                                         <span class="sender-visible-checkbox"
                                               style="background-image: url(<?php echo plugin_dir_url(dirname(__FILE__)) . 'assets/images/white_check.png'; ?>)"></span>
-                                        <span><?php _e('Enable tracking', 'sender-net-automated-emails'); ?></span>
+                                        <span><?php _e('Enable store tracking', 'sender-net-automated-emails'); ?></span>
                                     </label>
                                 </div>
 
-                                <!-- Guidance note -->
-                                <div class="sender-note sender-mb-20 sender-ml-10" style="font-size: 13px; line-height: 1.7; color: #555;">
-                                    <strong><?php _e('Tip:', 'sender-net-automated-emails'); ?></strong>
-                                    <?php _e('Enabling tracking allows the plugin to monitor customer activity such as cart behavior and checkout progress.', 'sender-net-automated-emails'); ?><br>
-                                    <div style="margin-top: 8px;">
-                                        <?php _e('When enabled, new carts and subscriber profiles will be automatically created and updated in real time.', 'sender-net-automated-emails'); ?>
-                                    </div>
-                                </div>
+                                <p id="sender-store-tracking-help" class="sender-note sender-mb-20 sender-ml-10">
+                                    <strong><?php esc_html_e('Tip:', 'sender-net-automated-emails'); ?></strong>
+                                    <?php esc_html_e('Enabling store tracking lets Sender follow cart activity and checkout progress in WooCommerce. When Sender can identify a shopper, it automatically updates their cart and customer profile as they shop.', 'sender-net-automated-emails'); ?>
+                                </p>
 
                                 <!-- Purchase group -->
                                 <div class="sender-option sender-mb-20">
@@ -344,7 +346,7 @@
                             </section>
                             <section id="sender-newsletter-settings" class="sender-preferences-section" aria-labelledby="sender-newsletter-title">
                             <h3 id="sender-newsletter-title"><?php esc_html_e('Newsletter preferences', 'sender-net-automated-emails'); ?></h3>
-                            <p><strong><?php _e('Enable tracking must be active', 'sender-net-automated-emails') ?></strong></p>
+                            <p><strong><?php _e('Requires store tracking.', 'sender-net-automated-emails') ?></strong></p>
                             <div class="sender-options sender-d-flex sender-flex-dir-column">
 
                             <div class="sender-option sender-d-flex sender-p-relative sender-mb-20">
@@ -359,19 +361,19 @@
                                             } ?>>
                                     <span class="sender-visible-checkbox"
                                           style="background-image: url(<?php echo plugin_dir_url(dirname(__FILE__)) . 'assets/images/white_check.png'; ?>)"></span>
-                                    <span><?php _e('Show subscription checkbox on checkout and registration pages', 'sender-net-automated-emails'); ?></span>
+                                    <span><?php _e('Sync registered users with Sender', 'sender-net-automated-emails'); ?></span>
                                 </label>
                             </div>
 
                             <!-- Guidance note for auto-subscribe -->
                             <div class="sender-note sender-mb-20 sender-ml-10" style="font-size: 13px; line-height: 1.7; color: #555;">
                                 <strong><?php _e('Tip:', 'sender-net-automated-emails'); ?></strong>
-                                <?php _e('When enabled, all new users — including those signing up or logging in via third-party plugins like <em>Nextend Social Login</em> — are automatically added to your selected Sender list or role-based group.', 'sender-net-automated-emails'); ?>
+                                <?php _e('Sender can sync contacts to your selected group when they register or log in, including through third-party forms.', 'sender-net-automated-emails'); ?>
                                 <div style="margin-top: 8px;">
-                                    <?php _e('When disabled, no subscriber is created during registration or login, regardless of opt-in value.', 'sender-net-automated-emails'); ?>
+                                    <?php _e('Turning this on also shows Sender’s newsletter checkbox on WooCommerce checkout, registration, and account details forms.', 'sender-net-automated-emails'); ?>
                                 </div>
                                 <div style="margin-top: 8px;">
-                                    <?php _e('Note: This only applies to users who register without adding items to their cart. Once a cart is created, Sender still adds the user with active transactional email status for automations like cart recovery and advance filters', 'sender-net-automated-emails'); ?>
+                                    <?php _e('Turning this off stops registration and login sync. Cart tracking can still add contacts for transactional email.', 'sender-net-automated-emails'); ?>
                                 </div>
                             </div>
 
@@ -391,7 +393,7 @@
                                           style="background-image: url(<?php echo plugin_dir_url(dirname(__FILE__)) . 'assets/images/white_check.png'; ?>)"></span>
                                     <span><?php _e('Pre-check subscription box on checkout and registration', 'sender-net-automated-emails'); ?></span>
                                 </label>
-                                <small class="sender-note"><?php _e('Requires "Show subscription checkbox" enabled.', 'sender-net-automated-emails'); ?></small>
+                                <small class="sender-note"><?php _e('Enable registration and login sync above.', 'sender-net-automated-emails'); ?></small>
                             </div>
 
 
@@ -469,6 +471,20 @@
                                 </div>
                             </div>
 
+                            <?php if (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON) : ?>
+                                <div class="sender-mt-20" id="sender-cron-note">
+                                    <p class="sender-sync-log-help"><?php esc_html_e('Automatic WordPress cron is disabled. Your store sync relies on your hosting provider’s scheduler. If you’re unsure whether it’s running, ask your host to check.', 'sender-net-automated-emails'); ?></p>
+                                    <button type="button" class="sender-secondary-button sender-medium sender-br-5" id="sender-copy-host-message"
+                                            data-copied="<?php esc_attr_e('Message copied.', 'sender-net-automated-emails'); ?>"
+                                            data-manual="<?php esc_attr_e('Select and copy the message below.', 'sender-net-automated-emails'); ?>">
+                                        <?php esc_html_e('Copy message for my host', 'sender-net-automated-emails'); ?>
+                                    </button>
+                                    <span role="status" id="sender-host-copy-status"></span>
+                                    <textarea hidden readonly rows="3" class="widefat" id="sender-host-message"
+                                              aria-label="<?php esc_attr_e('Message for my host', 'sender-net-automated-emails'); ?>"><?php echo esc_textarea(__('My site has automatic WordPress cron disabled. Could you check that your scheduler runs WordPress cron regularly so my Sender store sync can process pending jobs?', 'sender-net-automated-emails')); ?></textarea>
+                                </div>
+                            <?php endif; ?>
+
                             <div id="sender-download-log" class="sender-option sender-mb-20 sender-mt-20">
                                 <p class="sender-sync-log-help"><?php esc_html_e('Download the sync log to check progress or troubleshoot issues.', 'sender-net-automated-emails'); ?></p>
                                 <a href="<?php echo esc_url($logDownloadUrl); ?>"
@@ -523,9 +539,18 @@
                     </a>
                 </div>
                 <?php } ?>
-                <section id="sender-forms-panel" class="sender-tools-panel"
-                         <?php if ($wooEnabled) { ?>role="tabpanel" aria-labelledby="sender-tab-forms" hidden<?php } else { ?>aria-labelledby="sender-forms-title"<?php } ?>>
+                <section id="sender-forms-panel" class="sender-tools-panel" role="tabpanel" aria-labelledby="sender-tab-forms" <?php echo $wooEnabled ? 'hidden' : ''; ?>>
                     <?php require __DIR__ . '/forms-guide.php'; ?>
+                    <a class="sender-link" href="#sender-privacy-panel"><?php esc_html_e('Form tracking settings', 'sender-net-automated-emails'); ?></a>
+                </section>
+                <section id="sender-privacy-panel" class="sender-tools-panel" role="tabpanel" aria-labelledby="sender-tab-privacy" hidden>
+                    <h2 class="sender-panel-title"><?php esc_html_e('Privacy', 'sender-net-automated-emails'); ?></h2>
+                    <form method="post" action="#sender-privacy-panel">
+                        <?php require __DIR__ . '/campaign-attribution.php'; ?>
+                        <?php if ($wooEnabled) { Sender_PMPro::renderSettings(); } ?>
+                        <?php wp_nonce_field('sender_admin_referer'); ?>
+                        <input type="submit" class="sender-cta-button sender-medium sender-br-5" value="<?php esc_attr_e('Save settings', 'sender-net-automated-emails'); ?>">
+                    </form>
                 </section>
             </div>
         </div>
@@ -617,22 +642,37 @@
     var checkboxEl = jQuery('#sender_allow_tracking');
     var checkboxLabel = jQuery('#sender_subscribe_label');
 
+    jQuery('#sender-copy-host-message').on('click', async function () {
+        const message = document.getElementById('sender-host-message');
+        const status = document.getElementById('sender-host-copy-status');
+        try {
+            await navigator.clipboard.writeText(message.value);
+            message.hidden = true;
+            status.textContent = this.dataset.copied;
+        } catch (error) {
+            message.hidden = false;
+            status.textContent = this.dataset.manual;
+            message.focus();
+            message.select();
+        }
+    });
+
     (function senderStoreToolsTabs() {
         const tabs = Array.from(document.querySelectorAll('#sender-store-tools [role="tab"]'));
         if (!tabs.length) return;
-        function activate(tab, focus) {
+        const storeForm = document.getElementById('sender-form-settings');
+        function activate(tab) {
             tabs.forEach(function (item) {
                 const selected = item === tab;
                 item.setAttribute('aria-selected', String(selected));
                 item.tabIndex = selected ? 0 : -1;
                 document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
             });
-            document.getElementById('sender-form-settings').hidden = tab.getAttribute('aria-controls') !== 'sender-settings-panel';
-            if (focus) tab.focus();
+            if (storeForm) storeForm.hidden = tab.getAttribute('aria-controls') !== 'sender-settings-panel';
         }
         tabs.forEach(function (tab, index) {
             tab.addEventListener('click', function () {
-                activate(tab, false);
+                activate(tab);
                 window.history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
             });
             tab.addEventListener('keydown', function (event) {
@@ -641,18 +681,22 @@
                 if (event.key === 'ArrowLeft') target = tabs[(index + tabs.length - 1) % tabs.length];
                 if (event.key === 'Home') target = tabs[0];
                 if (event.key === 'End') target = tabs[tabs.length - 1];
-                if (target) { event.preventDefault(); activate(target, true); }
+                if (target) {
+                    event.preventDefault();
+                    target.click();
+                    target.focus();
+                }
             });
         });
         function showLinkedPanel() {
             const target = window.location.hash === '#sender-cart-update-panel' ? '#sender-sync-panel' : window.location.hash;
             const tab = tabs.find(function (item) { return '#' + item.getAttribute('aria-controls') === target; });
-            if (tab) activate(tab, false);
+            if (tab) activate(tab);
         }
         showLinkedPanel();
         window.addEventListener('hashchange', showLinkedPanel);
         document.querySelectorAll('a[href="#sender-sync-panel"]').forEach(function (link) {
-            link.addEventListener('click', function () { activate(document.getElementById('sender-tab-sync'), false); });
+            link.addEventListener('click', function () { activate(document.getElementById('sender-tab-sync')); });
         });
     })();
 

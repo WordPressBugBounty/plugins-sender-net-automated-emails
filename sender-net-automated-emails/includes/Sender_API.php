@@ -15,6 +15,8 @@ class Sender_API
     private $senderBaseUrl = 'https://api.sender.net/v2/';
     private $senderStatsBaseUrl = 'https://stats.sender.net/commerce/';
     private $accountRequestError = null;
+    // The opt-in worker and the profile/SDK hooks use different API instances in one request.
+    private static $unavailableResourceKey = [];
     private $cartRecoveryRequestError = [];
 
     public function getCartRecoveryRequestError()
@@ -102,11 +104,17 @@ class Sender_API
 
     public function senderGetAccount()
     {
+        $account = $this->fetchAccount($this->senderConfigRequestArguments());
+        if (isset($account->account)) {
+            $this->cacheAccountResourceKey($account);
+        }
+        return $account;
+    }
+
+    private function fetchAccount(array $args)
+    {
         $this->accountRequestError = null;
-        $data = $this->sender_remote_request(
-            $this->senderBaseUrl . 'users',
-            $this->senderConfigRequestArguments()
-        );
+        $data = $this->sender_remote_request($this->senderBaseUrl . 'users', $args);
 
         if (is_wp_error($data)) {
             $this->accountRequestError = new WP_Error('sender_connection_failed',
@@ -210,12 +218,110 @@ class Sender_API
         return $this->senderBuildStatsResponse($response);
     }
 
+    /**
+     * A boolean in $checkoutData['newsletter'] conveys the current user's email choice.
+     * Passing null, or supplying the key for another user, omits newsletter from the request.
+     * Omitting the key allows the usual fallback to the submitted checkbox or saved consent.
+     */
     public function senderTrackRegisteredUsers($userId, array $checkoutData = [])
     {
         $user = get_userdata($userId);
         if (!$user) {
             return;
         }
+
+        if (isset($user->user_email)) {
+            $data = $this->registeredContactData($user, $this->senderGetResourceKey());
+            $data['ip_address'] = Sender_Helper::normalizeIpToIpv4(WC_Geolocation::get_ip_address());
+            $hasCheckoutPhone = (int) $userId === get_current_user_id() && array_key_exists('phone', $checkoutData);
+            $phone = $hasCheckoutPhone ? $checkoutData['phone'] : get_user_meta($userId, 'billing_phone', true);
+
+            if (!empty($phone)){
+                $data['phone'] = $phone;
+            }
+
+            if ((int) $userId === get_current_user_id()) {
+                foreach (['firstname', 'lastname'] as $field) {
+                    if (isset($checkoutData[$field])) {
+                        $data[$field] = $checkoutData[$field];
+                    }
+                }
+            }
+
+            if (array_key_exists('newsletter', $checkoutData)) {
+                // A neutral contact sync must not replay a saved marketing preference.
+                if ((int) $userId === get_current_user_id() && $checkoutData['newsletter'] !== null) {
+                    $data['newsletter'] = (bool) $checkoutData['newsletter'];
+                }
+            } elseif ((int) $userId === get_current_user_id() && isset($_POST['sender_newsletter'])) {
+                // A callback can still carry older consent while checkout is running.
+                // Never let it override this customer's explicitly submitted choice.
+                $newsletter = Sender_Helper::submittedNewsletterConsent();
+                if ($newsletter !== null) {
+                    $data['newsletter'] = $newsletter;
+                }
+            } elseif ($emailConsent = get_user_meta($userId, Sender_Helper::EMAIL_MARKETING_META_KEY, true)) {
+                if (isset($emailConsent['state']) && $emailConsent['state'] === Sender_Helper::SUBSCRIBED) {
+                    $data['newsletter'] = true;
+                }
+            }
+
+            return $this->senderSaveTrackedSubscriber($data, true);
+        }
+    }
+
+    /** Return true on acknowledgement, false on delivery failure, or null if the claim was superseded. */
+    public function sendRegistrationEmailOptIn(WP_User $user, bool $foreground, callable $claimIsCurrent): ?bool
+    {
+        return $this->sendRegistrationEmailConsent($user, true, $foreground, $claimIsCurrent);
+    }
+
+    public function sendRegistrationEmailConsent(WP_User $user, bool $subscribe, bool $foreground, callable $claimIsCurrent): ?bool
+    {
+        $key = $this->cachedResourceKey();
+        // Spend at most two seconds of HTTP timeout on a signup or page visit.
+        // On a cache miss split that budget between account lookup and delivery.
+        $timeout = $key === '' ? 1 : 2;
+        if ($key === '') {
+            $args = $this->senderConfigRequestArguments();
+            if ($foreground) {
+                $args['timeout'] = 1;
+                $args['redirection'] = 0;
+            }
+            $key = $this->cacheAccountResourceKey($this->fetchAccount($args));
+            if ($key === '' && $foreground) {
+                self::$unavailableResourceKey[get_current_blog_id()] = get_option('sender_api_key');
+            }
+        }
+        if ($key === '') {
+            return $claimIsCurrent() ? false : null;
+        }
+        $data = $subscribe ? $this->registeredContactData($user, $key) : [];
+        if (!$claimIsCurrent()) {
+            return null;
+        }
+        $options = ['timeout' => $foreground ? $timeout : 5, 'redirection' => 0];
+        if (!$subscribe) {
+            // create_subscriber leaves an existing marketing subscription active on false.
+            $response = $this->sendCustomerUpdate(['subscriber_status' => Sender_Helper::UPDATE_STATUS_UNSUBSCRIBED],
+                $user->user_email, $key, $options);
+            return !empty($response->success);
+        }
+        $data['newsletter'] = true;
+        $response = $this->senderSaveTrackedSubscriber($data, true, $options);
+        return !empty($response->subscriber_id);
+    }
+
+    private function registeredContactData($user, string $resourceKey): array
+    {
+        $data = [
+            'resource_key' => $resourceKey,
+            'email' => $user->user_email,
+            'firstname' => !empty($user->first_name) ? $user->first_name : get_user_meta($user->ID, 'billing_first_name', true),
+            'lastname' => !empty($user->last_name) ? $user->last_name : get_user_meta($user->ID, 'billing_last_name', true),
+            'store_id' => get_option('sender_store_register') ?: '',
+            'customer_id' => $user->ID,
+        ];
 
         $list = '';
         $roles = (array) ($user->roles ?? []);
@@ -237,55 +343,10 @@ class Sender_API
             $list = get_option('sender_registration_list');
         }
 
-        if (isset($user->user_email)) {
-            $firstname = !empty($user->first_name) ? $user->first_name : get_user_meta($userId, 'billing_first_name', true);
-            $lastname = !empty($user->last_name) ? $user->last_name : get_user_meta($userId, 'billing_last_name', true);
-            $hasCheckoutPhone = (int) $userId === get_current_user_id() && array_key_exists('phone', $checkoutData);
-            $phone = $hasCheckoutPhone ? $checkoutData['phone'] : get_user_meta($userId, 'billing_phone', true);
-
-            $data = [
-                'resource_key' => $this->senderGetResourceKey(),
-                'email' => $user->user_email,
-                'firstname' => $firstname,
-                'lastname' => $lastname,
-                'store_id' => get_option('sender_store_register') ?: '',
-                'customer_id' => $userId,
-                'ip_address'   => Sender_Helper::normalizeIpToIpv4(WC_Geolocation::get_ip_address()),
-            ];
-
-            if (!empty($phone)){
-                $data['phone'] = $phone;
-            }
-
-            if (!empty($list)) {
-                $data['list_id'] = $list;
-            }
-
-            if ((int) $userId === get_current_user_id()) {
-                foreach (['firstname', 'lastname'] as $field) {
-                    if (isset($checkoutData[$field])) {
-                        $data[$field] = $checkoutData[$field];
-                    }
-                }
-            }
-
-            if ((int) $userId === get_current_user_id() && array_key_exists('newsletter', $checkoutData)) {
-                $data['newsletter'] = (bool) $checkoutData['newsletter'];
-            } elseif ((int) $userId === get_current_user_id() && isset($_POST['sender_newsletter'])) {
-                // A callback can still carry older consent while checkout is running.
-                // Never let it override this customer's explicitly submitted choice.
-                $newsletter = Sender_Helper::submittedNewsletterConsent();
-                if ($newsletter !== null) {
-                    $data['newsletter'] = $newsletter;
-                }
-            } elseif ($emailConsent = get_user_meta($userId, Sender_Helper::EMAIL_MARKETING_META_KEY, true)) {
-                if (isset($emailConsent['state']) && $emailConsent['state'] === Sender_Helper::SUBSCRIBED) {
-                    $data['newsletter'] = true;
-                }
-            }
-
-            return $this->senderSaveTrackedSubscriber($data, $hasCheckoutPhone);
+        if (!empty($list)) {
+            $data['list_id'] = $list;
         }
+        return $data;
     }
 
     public function senderTrackNotRegisteredUsers($userData, bool $checkout = false)
@@ -303,20 +364,23 @@ class Sender_API
         }
     }
 
-    private function senderSaveTrackedSubscriber(array $data, bool $checkout)
+    private function senderSaveTrackedSubscriber(array $data, bool $emailOnlyConsent, array $requestOptions = [])
     {
+        if (empty($data['resource_key'])) {
+            return false;
+        }
         // The commerce endpoint treats newsletter=true plus a phone as SMS marketing opt-in.
-        if ($checkout && !empty($data['phone']) && !empty($data['newsletter'])) {
+        if ($emailOnlyConsent && !empty($data['phone']) && !empty($data['newsletter'])) {
             $emailData = $data;
             unset($emailData['phone']);
-            $response = $this->senderSaveTrackedSubscriber($emailData, false);
+            $response = $this->senderSaveTrackedSubscriber($emailData, false, $requestOptions);
             if (empty($response->subscriber_id)) {
                 return $response;
             }
             unset($data['newsletter']);
         }
 
-        $params = array_merge($this->senderBaseRequestArguments(), ['body' => json_encode($data)]);
+        $params = array_merge($this->senderBaseRequestArguments(), $requestOptions, ['body' => json_encode($data)]);
         $response = $this->sender_remote_post($this->senderStatsBaseUrl . 'create_subscriber', $params);
         return $this->senderBuildStatsResponse($response);
     }
@@ -340,14 +404,35 @@ class Sender_API
 
     public function senderGetResourceKey()
     {
-        $key = get_option('sender_resource_key');
-
-        if (!$key) {
-            $user = $this->senderGetAccount();
-            $key = $user->account->resource_key;
-            update_option('sender_resource_key', $key);
+        $key = $this->cachedResourceKey();
+        if ($key !== '') {
+            return $key;
         }
+        if (isset(self::$unavailableResourceKey[get_current_blog_id()])
+            && self::$unavailableResourceKey[get_current_blog_id()] === get_option('sender_api_key')) {
+            return '';
+        }
+        return $this->cacheAccountResourceKey($this->fetchAccount($this->senderConfigRequestArguments()));
+    }
 
+    private function cachedResourceKey(): string
+    {
+        $key = get_option('sender_resource_key');
+        return is_string($key) ? trim($key) : '';
+    }
+
+    private function cacheAccountResourceKey($account): string
+    {
+        $key = $account->account->resource_key ?? null;
+        if (!is_string($key) || trim($key) === '') {
+            if (isset($account->account)) {
+                delete_option('sender_resource_key');
+            }
+            return '';
+        }
+        $key = trim($key);
+        unset(self::$unavailableResourceKey[get_current_blog_id()]);
+        update_option('sender_resource_key', $key);
         return $key;
     }
 
@@ -583,10 +668,15 @@ class Sender_API
 
     public function updateCustomer(array $data, $email)
     {
+        return $this->sendCustomerUpdate($data, $email, $this->senderGetResourceKey());
+    }
+
+    private function sendCustomerUpdate(array $data, $email, $key, array $options = [])
+    {
         $data['email'] = $email;
         $data['store_id'] = get_option('sender_store_register');
-        $data['resource_key'] = $this->senderGetResourceKey();
-        $params = array_merge($this->senderBaseRequestArguments(), ['body' => json_encode($data), 'method' => 'PATCH']);
+        $data['resource_key'] = $key;
+        $params = array_merge($this->senderBaseRequestArguments(), $options, ['body' => json_encode($data), 'method' => 'PATCH']);
 
         $response = $this->sender_remote_request(
             $this->senderStatsBaseUrl . 'subscribers/store/update',

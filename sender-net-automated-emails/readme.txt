@@ -4,116 +4,183 @@ Tags: email marketing, signup forms, newsletter, email automation, popup
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 2.12.6
+Stable tag: 2.12.7
 License: GPLv3 or later License
 URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-[Sender](https://www.sender.net/) is an all-in-one email & SMS marketing platform designed keeping the challenges of ecommerce and small businesses in mind.
+Sender is an all-in-one email & SMS marketing platform for small businesses, online stores, bloggers, and content creators.
 
 == Description ==
 
-= Introduction =
+[Sender](https://www.sender.net/) is an all-in-one email & SMS marketing platform for small businesses, online stores, bloggers, and content creators.
 
-[Sender](https://www.sender.net/) is an all-in-one email & SMS marketing platform designed keeping the challenges of ecommerce and small businesses in mind.
+Grow your email list, create newsletters, automate customer communication, send transactional emails, and increase conversions and sales — all from one platform.
 
-Whether you are just starting to build your list or planning to scale and grow your business more, Sender gives you the perfect mix of capabilities to stay competitive.
+Whether you're starting your first newsletter or managing a growing WooCommerce store, Sender gives you the tools to grow your audience and generate more revenue at an affordable price.
 
-Design dynamic popups and newsletter signup forms to attract interested prospects on the front while using the tool’s email and SMS features to nurture them through their buying journey.
+Get started for free with up to 2,500 subscribers, 15,000 emails per month, and 24/7 human customer support.
 
-= Run Marketing Automation Magic =
+= Grow your email list with signup forms and popups =
 
-Marketing automation is the process of automating your email & SMS communication based on time-based or action-based triggers to convey the right message to your prospects at the right time.
+Turn your WordPress website visitors into subscribers with customizable newsletter signup forms and popups.
 
-Sender offers an array of prebuilt features to take the heavy lifting out of email marketing. Specifically, you can use Sender to send out the following email sequence types to your store prospects and customers:
+Use Sender's drag-and-drop form builder and free templates to create:
 
-* Abandoned cart recovery email
-* Purchase order confirmation email
-* Now back in stock notification email
-* Win-back, Cross-sell, Reactivation email
-* Feedback, Review request email
-* Welcome email to new client
+* Embedded newsletter signup forms
+* Exit-intent popups
+* Promotional popups
+* Lead generation forms
 
-and many more.
+Customize forms to match your website, choose when and where they appear, and automatically add new subscribers to selected groups.
 
-Every type of email workflow, from one-time transactional emails to an ongoing drip campaign, is easy to implement using Sender.
+You can also create standalone landing pages to collect leads, promote offers, and increase conversions.
 
-= Send Beautiful Newsletters That Engage Readers =
+= Create newsletters with Sender's AI assistant =
 
-A newsletter is an almost perfect way to stay in touch with both your fans and customers alike. While almost every email marketing tool out there features a way for you to compose and edit your email campaign, Sender goes a step further and includes features that make it your go-to newsletter plugin for wordpress.
+Design professional, mobile-responsive emails with Sender's drag-and-drop email builder. No coding or design skills are required.
 
-Email newsletter design from scratch is a breeze with the drag-and-drop email builder. If you don’t have much time to design your email, Sender includes a free email templates library from which you can simply import a premade, high-converting template in a single click.
+Create emails from scratch, customize ready-made templates, or use Sender's built-in AI assistant to:
 
-Sending out a promotional email for your online store? Use the 1-click product import feature to import all details, including the product image, pricing, and description in one shot inside your email.
+* Write and improve email copy
+* Edit individual email design elements
+* Create complete, editable emails from a single prompt
 
-While setting up email campaigns is easy and straightforward, the primary benefit of using Sender for your newsletter marketing is the high-reputation infrastructure that promises high deliverability. This means that you will often land inside your prospects’ inboxes rather than the Promotions tab or Spam folder, ensuring higher chances of being read.
+You can also create emails using the HTML or plain-text editor.
 
-= Growing a List of Fans =
+If you run a WooCommerce store, you can import products directly into your emails, including product images, descriptions, and prices.
 
-Grow your list of subscribers effortlessly without needing a dedicated email designer. Sender’s super simple popup and newsletter signup form builder helps you create custom, branded designs, even if you’ve never done this before.
+= Personalize emails with advanced segmentation =
 
-Sender offers you a variety of FREE premade layouts as part of the templates library to enable you to design your own responsive newsletter form or ecommerce popup in no time.
+Personalize your email subject lines, preview text, and content using subscriber information and custom fields.
 
-Whether you are looking for a simple, mobile-friendly, embeddable newsletter signup form or a fancy exit intent popup, making your own from scratch is equally easy with straightforward drag-and-drop actions.
+Create audience segments based on subscriber data, email engagement, purchase history, and other criteria.
 
-= Laser-Targeted Messaging =
+For example, you can send exclusive offers to loyal customers, recommend products based on previous purchases, or send special discounts to inactive subscribers.
 
-Your emails are more likely to be responded to, and acted upon when they are personalized and extremely relevant to the reader.
+Segmentation and personalization improve email engagement, increase conversions, and drive repeat purchases.
 
-Sender helps you customize your email components, such as the subject line, preview text header, and the email body using common data points such as first names, locations, or custom user info collected using the forms before.
+= Automate email & SMS marketing =
 
-On the other hand, dumping every single email as a broadcast to your entire list is a deadly mistake. Segment your prospects into groups based on common characteristics (for e.g. customers vs prospects) so you are delivering relevant offers to each group at all times.
+Set up automated email and SMS sequences with Sender's visual [email marketing automation](https://www.sender.net/email-automation/) builder. Combine messages, triggers, conditions, and delays without coding.
 
-= Leveraging the Text Message (SMS) =
+Choose from 79 prebuilt automation workflows or create your own from scratch:
 
-While your [email automation](https://www.sender.net/email-automation/) is all set to deliver that abandoned cart email to abandoning visitors or that completed new order email to every buying customer, SMS notifications have their own place.
+* Welcome email sequences
+* Abandoned cart recovery
+* Post-purchase follow-ups
+* Cross-sell and upsell campaigns
+* Customer win-back and reactivation campaigns
+* Feedback and review requests
+* Lead nurturing sequences
 
-After all, over [90% of text messages are read and responded to inside of 3 minutes.](https://www.sender.net/sms-open-rates/)
+= Reach customers with SMS marketing =
 
-Sender helps you easily compose and send personalized text messages to prospects and customers at scale, developing deeper relationships with them.
+Send personalized SMS campaigns alongside your email campaigns to:
 
-To ensure the best user experience at all times, while also striving to make your business look good, Sender strictly adheres to stringent standards such as GDPR and TCPA.
+* Send abandoned cart reminders
+* Promote limited-time offers
+* Announce new products
+* Reengage inactive customers
+* Share order and delivery updates
 
-Sender’s infrastructure chooses the best SMS routes at all times to ensure reliable and timely sending of your business text messages worldwide.
+You can also combine email and SMS messages within the same automation workflow to increase your chances of converting subscribers into customers.
 
-= One-Stop Email & SMS Dashboard =
+Sender supports international SMS messaging with flexible, credit-based pricing. Professional plans also include free SMS credits.
 
-Sender helps you manage your email marketing and SMS messaging from the same dashboard without switching between tabs or using third-party software to help automate controls.
+= Send transactional emails via SMTP and API =
 
-While prepaid text messaging already comes at extremely affordable rates, subscribing to the Professional plan ensures that you get FREE SMS credits equal in value to your plan amount every month.
+Send marketing and transactional emails from the same Sender account without paying for a separate email delivery service.
 
-= Advanced Reporting Capabilities =
+Use Sender's SMTP relay or REST API to send transactional emails from your WordPress website, WooCommerce store, or application, including:
 
-Sender offers both basic and advanced reporting capabilities for your email and SMS campaigns. You can monitor:
+* Order confirmations;
+* Shipping notifications;
+* Password resets;
+* Account verification emails;
+* Registration confirmations;
+* Payment and subscription notifications.
 
-* Sales reports
-* Email and SMS performance reports
-* Individual subscriber activity, and more
+Track transactional email delivery and view email logs directly in your Sender dashboard.
 
-What’s more, you can even view the performance of your email newsletter vis-a-vis the recipient’s geographical location.
+Transactional emails are included in every plan, including Free, and count toward your plan's email sending limit.
 
-= Amazing 24/7 Live Support =
+= Improve campaign results with email A/B testing =
 
-Sender’s platform is simple and straightforward to use for both new and experienced users alike.
+Find out what makes your subscribers open and click your emails with Sender's A/B testing tool.
 
-However, should you feel the need to ask a quick question or have an advanced scenario you need expert help with, you have easy access to:
+Test up to eight combinations of different email elements:
 
-* 24-by-7 Live Chat Support
-* Email Helpdesk
-* Extensive Help Center tutorials
-* Exclusive access to a dedicated success manager (Professional plan & above)
+* Subject lines and preview text
+* Sender names
+* Sending times
+* Email content and design
 
-= Get Started for FREE =
+Use the results to improve future campaigns, increase engagement, and generate more conversions.
 
-It's a no-brainer for businesses to get started with Sender thanks to its FREE forever plan, which includes:
+= Track campaign performance and sales =
 
-* Up to 15,000 emails per month;
+See how your email and SMS campaigns perform, how subscribers interact with your messages, and how much revenue your campaigns generate.
+
+Sender provides detailed reports on:
+
+* Email opens, clicks, bounces, and unsubscribes
+* Email and SMS campaign performance
+* Automation performance
+* Ecommerce sales and revenue
+* Individual subscriber activity
+* Subscriber engagement by geographical location
+
+Use these insights to understand which campaigns and automations generate the most engagement and sales.
+
+= Connect your Sender account to AI tools with MCP =
+
+Sender's Model Context Protocol (MCP) server allows you to connect your account to AI tools such as ChatGPT and Claude.
+
+Instead of manually reviewing reports or setting up campaigns, you can ask your preferred AI tool to work with your Sender account data.
+
+With Sender MCP, you can:
+
+* Analyze email marketing performance
+* Generate reports and recommendations
+* Get suggestions for improving campaigns and automations
+* Create email campaign drafts
+* Create automation and landing page drafts
+* Create and manage subscriber groups and segments
+
+Review and finalize AI-generated drafts directly in Sender before launching them.
+
+Both Sender's MCP server and built-in AI assistant are available on all plans, including Free. AI usage limits depend on your plan.
+
+= Get 24/7 human customer support =
+
+Need help setting up your WordPress integration, creating an automation workflow, or configuring transactional emails? Sender's customer support team is available 24/7, even on the Free plan.
+
+If you're switching from another email marketing platform, our support team can guide you through the migration process.
+
+Free, full-service migration is also available with eligible annual paid plans of 20,000 or more subscribers.
+
+= Get started for free =
+
+Sender offers a fully functional Free plan with no time limit. Start growing your email list, sending campaigns, and automating your marketing without paying for a subscription.
+
+The Free plan includes:
+
 * Up to 2,500 subscribers;
-* Unlimited popups and forms;
-* Unlimited email automation workflows;
-* Unlimited email segmentation;
-* 24-by-7 Customer support;
+* Up to 15,000 emails per month;
+* Signup forms, popups, and landing pages;
+* Drag-and-drop email builder;
+* Built-in AI assistant;
+* Email templates;
+* Advanced audience segmentation;
+* Email marketing automation;
+* Custom event-based automation;
+* Transactional emails via SMTP and API;
+* MCP server access;
+* 24/7 human customer support.
 
-Whatever industry or niche you are operating out of, regardless of the size of your business, sending automated emails is easy when you choose Sender.
+Whether you run a WordPress blog, a small business website, or a WooCommerce store, Sender helps you grow your email list, convert subscribers into customers, and increase sales.
+
+[Create your free Sender account.](https://www.sender.net/)
 
 == Screenshots ==
 1. Drag-and-drop email builder
@@ -152,7 +219,7 @@ This plugin supports 3 different ways to do that:
 2. Active Sender plugin through the "Plugins" menu in Wordpress admin.
 3. Click on "Sender.net" in the left side menu.
 4. Enter your API key: go to Sender app settings -> Select API access tokens -> Create API token (valid: Forever) -> Copy token code and insert to Wordpress plugin page.
-5. Select "Enable tracking" and your list, which you can create on Sender app.
+5. If you use WooCommerce, select "Enable store tracking" in Sender’s Store settings and choose your list. You can create a list in the Sender app.
 6. That's it. Now you can use Sender platform with Wordpress to send your emails.
 
 == Changelog ==
@@ -506,3 +573,5 @@ purchased
 * Added settings translations for Dutch, French, German (Germany and Austria), Greek, Hungarian, Italian, Lithuanian, Persian, Polish, Portuguese (Brazil and Portugal), and Romanian. Updated Spanish.
 * Fixed missing Sender tables on WordPress Multisite subsites.
 * Added support diagnostics for stalled WooCommerce exports.
+= 2.12.7 = 2026-12-10
+* Added a Privacy tab with options to disable campaign attribution and form view tracking on WordPress and WooCommerce sites.
