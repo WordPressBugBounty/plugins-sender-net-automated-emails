@@ -1102,6 +1102,8 @@ class Sender_Carts
                     'subscriber_response' => [
                             'status' => 'existing_user'
                     ],
+                    // for the SDK's trackVisitors call, see Sender_Helper::trackVisitorData
+                    'subscriber_id' => isset($response->subscriber_id) ? $response->subscriber_id : $senderUser->sender_subscriber_id,
             ]);
         }
 
@@ -1132,6 +1134,8 @@ class Sender_Carts
                         'payload' => $trackNotRegisteredUserPayload ?? null,
                         'response' => $response
                 ],
+                // for the SDK's trackVisitors call, see Sender_Helper::trackVisitorData
+                'subscriber_id' => $response->subscriber_id,
         ]);
     }
 
@@ -1644,7 +1648,7 @@ class Sender_Carts
             if (is_user_logged_in()){
                 $current_user = wp_get_current_user();
                 $user_email = $current_user->user_email;
-                wp_localize_script(Sender_Helper::SENDER_JS_FILE_NAME, 'senderTrackVisitorData', ['email' => $user_email]);
+                wp_localize_script(Sender_Helper::SENDER_JS_FILE_NAME, 'senderTrackVisitorData', Sender_Helper::trackVisitorData($user_email));
                 delete_transient(Sender_Helper::TRANSIENT_RECOVER_CART);
             }
         }

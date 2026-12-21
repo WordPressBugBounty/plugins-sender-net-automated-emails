@@ -6,6 +6,27 @@ if (!defined('ABSPATH')) {
 
 class Sender_Helper
 {
+    /**
+     * What the SDK's trackVisitors call needs. Sender's /visitor no longer returns a subscriber id it finds by
+     * email (that told anyone whether an email is subscribed), so pass the id this site already got from the API.
+     */
+    public static function trackVisitorData($email, $subscriberId = null)
+    {
+        $data = ['email' => $email];
+
+        if (empty($subscriberId)) {
+            require_once __DIR__ . '/Model/Sender_User.php';
+            $senderUser = (new Sender_User())->findBy('email', $email);
+            $subscriberId = $senderUser ? $senderUser->sender_subscriber_id : null;
+        }
+
+        if (!empty($subscriberId)) {
+            $data['subscriber_id'] = (string) $subscriberId;
+        }
+
+        return $data;
+    }
+
     public static function submittedNewsletterConsent(string $field = 'sender_newsletter', string $changedField = 'sender_newsletter_changed'): ?bool
     {
         if (!isset($_POST[$field]) || !is_scalar($_POST[$field])) {

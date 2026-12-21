@@ -470,9 +470,8 @@ class Sender_Automated_Emails
             return;
         }
         do_action('sender_track_user_action', $pending);
-        wp_localize_script(Sender_Helper::SENDER_JS_FILE_NAME, 'senderTrackVisitorData', [
-            'email' => strtolower($user->user_email),
-        ]);
+        wp_localize_script(Sender_Helper::SENDER_JS_FILE_NAME, 'senderTrackVisitorData',
+            Sender_Helper::trackVisitorData(strtolower($user->user_email)));
     }
 
     private function addSenderPluginVersion() {

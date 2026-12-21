@@ -68,7 +68,12 @@ jQuery(document).ready(function () {
                     captureSucceeded = true;
                     lastCaptured = captured;
                     if (typeof sender === 'function') {
-                        sender('trackVisitors', {email: emailValue});
+                        // Sender's /visitor no longer returns an id it finds by email, so pass the one this site got
+                        var visit = {email: emailValue};
+                        if (response.data && response.data.subscriber_id) {
+                            visit.subscriber_id = String(response.data.subscriber_id);
+                        }
+                        sender('trackVisitors', visit);
                     }
                 }
             },
