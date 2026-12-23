@@ -62,7 +62,7 @@ class Sender_Divi_Module extends ET_Builder_Module {
     }
 
     public function render( $attrs, $content, $render_slug ) {
-        return sprintf( '<div class="sender-form-field" data-sender-form-id="%1$s"></div>', $this->props['form'] ?? "" );
+        return sprintf( '<div class="sender-form-field" data-sender-form-id="%1$s"></div>', esc_attr( $this->props['form'] ?? "" ) );
     }
 }
 

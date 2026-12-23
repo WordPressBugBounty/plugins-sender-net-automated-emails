@@ -39,13 +39,13 @@ class Sender_Forms_Widget extends WP_Widget
         }
 
         echo $args['before_widget'];
-        $code = $instance['form'];
+        $code = (string) $instance['form'];
 
-        echo "<div class='sender-form-field' data-sender-form-id='$code'></div>";
+        echo "<div class='sender-form-field' data-sender-form-id='" . esc_attr($code) . "'></div>";
         echo '<script>
         setTimeout(() => {
             if (typeof senderForms !== "undefined") {
-                senderForms.render("' . esc_attr($code) . '");
+                senderForms.render(' . wp_json_encode($code, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . ');
             }
         }, 1000);
         </script>';

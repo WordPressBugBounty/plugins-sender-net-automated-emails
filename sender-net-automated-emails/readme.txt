@@ -4,7 +4,7 @@ Tags: email marketing, signup forms, newsletter, email automation, popup
 Requires at least: 4.7.0
 Tested up to: 7.1
 Requires PHP: 7.1
-Stable tag: 2.12.8
+Stable tag: 2.12.9
 License: GPLv3 or later License
 URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -577,3 +577,5 @@ purchased
 * Added a Privacy tab with options to disable campaign attribution and form view tracking on WordPress and WooCommerce sites.
 = 2.12.8 = 2026-12-21
 * Updated visitor tracking to include the Sender subscriber ID when available.
+= 2.12.9 = 2026-12-23
+* Fixed a security issue in how the Divi module and WordPress widget display Sender forms.
